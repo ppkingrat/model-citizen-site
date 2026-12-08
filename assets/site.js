@@ -7,7 +7,7 @@
 
   // What each page's hero shows: file number, background shot, three floating shots, and a row of figures.
   var HERO = {
-    "game.html": { file: "01", name: "The Game", bg: "d_22b_wardens", stats: [["1–10", "Players"], ["5", "Shifts"], ["11", "Skills"], ["141", "Items"]] },
+    "game.html": { file: "01", name: "The Game", bg: "d_22b_wardens", stats: [["1–9", "Players"], ["5", "Shifts"], ["11", "Skills"], ["141", "Items"]] },
     "world.html": { file: "02", name: "The World", bg: "d_11k_high_view", stats: [["10", "Places outside"], ["6", "People out there"], ["1", "Wall"]] },
     "database.html": { file: "03", name: "The Database", bg: "s_09_c2_court", stats: D ? [[D.skills.length, "Skills"], [D.skills.reduce(function (n, s) { return n + s.perks.length; }, 0), "Perks"], [D.items.length, "Items"], [D.quests.length, "Quests"], [D.acts.length, "Act steps"]] : [] },
     "guide.html": { file: "04", name: "How to Play", bg: "run_r1_a", stats: [["5", "Shifts"], ["3", "Heat stars"], ["3", "Currencies"]] },
