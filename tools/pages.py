@@ -6,7 +6,7 @@ HEAD = '''<!DOCTYPE html>
 <title>%s — MODEL CITIZEN</title>
 <meta name="description" content="%s">
 %s
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 %s
 </head>
 <body>
@@ -14,14 +14,14 @@ HEAD = '''<!DOCTYPE html>
 '''
 FOOT = '''
 <footer id="foot"></footer>
-%s<script src="assets/site.js?v=6"></script>
+%s<script src="assets/site.js?v=7"></script>
 </body>
 </html>
 '''
 
 
 CARDS = ['database', 'game', 'guide', 'index', 'roadmap', 'world']
-ICONS = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'
+ICONS = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'
 def social(name, title, desc):
     key = name[:-5]; img = key if key in CARDS else 'index'
     url = 'https://filth.bar/' + name
@@ -100,7 +100,7 @@ page('world.html', 'The World', 'The District, the valley She says is not there,
   <div class="grid g3" id="people" style="margin-top:30px"></div>
   <div class="card red reveal" style="margin-top:34px"><h3>And Her</h3><p style="margin-top:8px">The Operator. A girl&rsquo;s face on every screen, a red bow, a headset. She is unfailingly polite. She runs the gate, the cameras, the lamps, the riders and the duck. Nobody has seen her anywhere except on a screen.</p></div>
 </div></section>
-''', scripts='''<script src="assets/data.js?v=6"></script>
+''', scripts='''<script src="assets/data.js?v=7"></script>
 <script>
   var notes = ["Has mown this valley for thirty years. Knows the approved map is wrong.", "Fishes off the pier and hums a tune she cannot place.", "Lives in the Long Grass. Knows about the numbers on the wire.", "Keeps bees in the Orchard, and listens to the night channel.", "Stationmaster of a halt where no train is supposed to stop.", "Rows the reservoir over what used to be Lowtown."];
   document.getElementById("people").innerHTML = MC_DATA.npcs.map(function (n, i) { return '<div class="card"><h3>' + n.name + '</h3><span class="tag">' + n.job + '</span><p style="margin-top:8px">' + notes[i] + '</p><p class="mute" style="margin:0">' + n.where + "</p></div>"; }).join("");
@@ -117,7 +117,7 @@ def tl(cls, when, title, intro, items, tag=None, img=None):
 road = ''.join([
     tl('done', '2026 &middot; shipped', 'The District', 'The party game it started as.', ['Five shifts for 1 to 9 players: the Lineup, Clock-In, Curfew Patrol, Mandatory Fun, Lights Out', 'Your flat, the Catalogue, furniture and wardrobe', 'Steam friends and invites, voice chat'], ('green', 'Done'), '03_Wide'),
     tl('done', '2026 &middot; shipped', 'The Valley and the Story', 'The gate opens.', ['The valley: lake, river, pond, bridge, orchard, railway, reservoir', 'Eleven skills to level 117, 141 items, six people with jobs and quests', 'Story Mode: eight voiced chapters', 'Horses, the Watchdog, the Underbank and the drain'], ('green', 'Done'), 'd_11k_high_view'),
-    tl('now', 'December 2026 &middot; version 0.9.4', 'After the Bell', 'The game gets teeth. This is the build that exists today.', ['Night, heat stars, mounted wardens, the impound crate, breath', 'Three heists: the Kennel, the Gatehouse, the Depot', 'The Acts: a five-act main line through the valley', 'The tunnel, Seven&rsquo;s Camp, the radio and Trust', 'The Old Road: wrecks, drones, and the first combat', 'A proper map, a minimap, and a HUD you can read'], ('red', 'You are here'), 'd_22b_wardens'),
+    tl('now', 'December 2026 &middot; version 0.9.5', 'After the Bell', 'The game gets teeth. This is the build that exists today.', ['Night, heat stars, mounted wardens, the impound crate, breath', 'Three heists: the Kennel, the Gatehouse, the Depot', 'The Acts: a five-act main line through the valley', 'The tunnel, Seven&rsquo;s Camp, the radio and Trust', 'The Old Road: wrecks, drones, and the first combat', 'A proper map, a minimap, and a HUD you can read'], ('red', 'You are here'), 'd_22b_wardens'),
     tl('', 'Early 2027 &middot; planned', 'Version 1.0: The Marshal', 'The valley, finished. The target for a first public release.', ['The Warden Marshal as a real enemy with tells and a counter', 'Heist four: the Relay. Take her voice off the air', 'Crew rescue: free a friend before they are led away', 'More ways out: tripwire, lamp-cutter, decoy whistle', 'Foot patrols, night parcels, and a fuller middle of the map', 'One panel style across the whole HUD'], ('line', 'Planned'), 's_10_c6_riders'),
     tl('', 'Mid 2027 &middot; planned', 'Camp and Craft', 'A home that is yours, not hers.', ['Build Seven&rsquo;s camp: cookfire, workbench, stable, forge, shared chest', 'Three tiers of crafting and five gear slots', 'Food that matters: eight meals with different effects', 'The Quarry and the Fence Line: ore, and the Tower in the distance', 'Weather, and drones that hunt by day'], ('line', 'Planned'), 'd_41_cooking_fire'),
     tl('', 'Late 2027 &middot; planned', 'Crews', 'Ten of you, properly.', ['Crews with a shared camp, chest and trust', 'Heists that scale with the number of hands', 'Deputy Night: some of you ride as wardens for rating, the rest run', 'Wanted posters, bounties and a crew ledger', 'Dedicated servers you can leave running'], ('line', 'Planned'), 'court_2_citizens'),
@@ -144,12 +144,12 @@ page('roadmap.html', 'Roadmap to 2029', 'Where MODEL CITIZEN is going, from a pa
 
 # ------------------------------------------------------------------ DATABASE
 page('database.html', 'Database', 'Every skill, perk, item, quest, act, heist and person in MODEL CITIZEN, generated from the game itself.', '''
-<div class="pagehead"><div class="wrap"><span class="kicker">The database</span><h1>Everything She<br>has on file.</h1><p>Every skill, perk, item, quest and person in the game. These pages are generated from the game&rsquo;s own data, so they match the current build: version 0.9.4.</p></div></div>
+<div class="pagehead"><div class="wrap"><span class="kicker">The database</span><h1>Everything She<br>has on file.</h1><p>Every skill, perk, item, quest and person in the game. These pages are generated from the game&rsquo;s own data, so they match the current build: version 0.9.5.</p></div></div>
 <section><div class="wrap">
   <div class="tabs" id="tabs"></div>
   <div id="view"></div>
 </div></section>
-''', scripts='<script src="assets/data.js?v=6"></script>\n<script src="assets/db.js?v=6"></script>\n')
+''', scripts='<script src="assets/data.js?v=7"></script>\n<script src="assets/db.js?v=7"></script>\n')
 
 # ------------------------------------------------------------------ GUIDE
 page('guide.html', 'How to Play', 'How MODEL CITIZEN works: the day, the night, heat, heists and the keys.', '''
