@@ -272,3 +272,44 @@ h2 { line-height: 1.08; }
 @keyframes wag { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
 @keyframes waddle { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 @media (max-width: 640px) { .parade { height: 120px; margin-top: 0; } .walker svg { transform-origin: 0 100%; scale: .62; } }
+
+/* ================= v4: the parade redrawn from the game, drones, hounds, the eye ================= */
+@keyframes kenburns { from { transform: scale(1.04) translate3d(var(--px, 0px), var(--py, 0px), 0); } to { transform: scale(1.15) translate3d(calc(-2.2% + var(--px, 0px)), var(--py, 0px), 0); } }
+.pagehead > .wrap { z-index: 2; }
+.parade { height: 232px; margin-top: -70px; z-index: 1; }
+.walker svg { filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
+.walker .ab { transform-box: fill-box; transform-origin: 50% 8%; animation: swing .5s ease-in-out infinite alternate; }
+.walker .aa { transform-origin: 50% 8%; }
+.walker .la.short { animation-name: shortswing; } .walker .lb.short { animation-name: shortswing; }
+@keyframes shortswing { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.walker.crew .bob { animation-duration: .38s; } .walker.crew .la, .walker.crew .lb, .walker.crew .aa, .walker.crew .ab { animation-duration: .38s; }
+.walker .hbob { animation: bob .7s ease-in-out infinite; }
+.walker .ha, .walker .hb { transform-box: fill-box; transform-origin: 50% 0%; }
+.walker .ha { animation: stalk .7s ease-in-out infinite alternate; } .walker .hb { animation: stalk .7s ease-in-out infinite alternate-reverse; }
+@keyframes stalk { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+.eye { animation: eyeglow 1.1s ease-in-out infinite; }
+@keyframes eyeglow { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px #ff3b2f); } 50% { opacity: .35; filter: none; } }
+.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.drone { position: absolute; left: 0; animation: walk var(--d) linear var(--w) infinite; }
+.drone.rtl { animation-name: walkback; }
+.drone svg { display: block; transform: scale(var(--s, 1)); transform-origin: 50% 0; filter: drop-shadow(0 8px 6px rgba(0,0,0,.4)); }
+.drone .dbob { animation: hover 2.6s ease-in-out infinite; }
+.drone .beam { transform-box: fill-box; transform-origin: 50% 0%; animation: sweepbeam 5s ease-in-out infinite alternate; }
+.drone .rotor { transform-box: fill-box; transform-origin: 50% 50%; animation: spin .09s linear infinite alternate; }
+@keyframes hover { 50% { transform: translateY(9px); } }
+@keyframes sweepbeam { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes spin { from { transform: scaleX(1); } to { transform: scaleX(.25); } }
+.eyebadge { position: absolute; right: 6vw; top: 21%; width: clamp(150px, 15vw, 210px); z-index: 2; transform: rotate(8deg); filter: drop-shadow(8px 10px 0 rgba(13,14,19,.6)); animation: stamp .7s .5s var(--ease) both; }
+.eyebadge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.eyebadge text { font-family: var(--mono); text-transform: uppercase; }
+.eyebadge .ring { transform-origin: 100px 100px; animation: turn 26s linear infinite; }
+.eyebadge .iris { transition: transform .12s ease-out; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.tear { height: 18px; margin-bottom: -18px; background: var(--ink); position: relative; z-index: 3; clip-path: polygon(0 0,100% 0,100% 35%,98% 80%,96% 40%,93.5% 95%,91% 45%,88% 85%,85.5% 35%,83% 100%,80% 50%,77% 85%,74.5% 40%,72% 95%,69% 45%,66% 90%,63.5% 35%,61% 100%,58% 50%,55% 85%,52.5% 40%,50% 95%,47% 45%,44% 90%,41.5% 35%,39% 100%,36% 50%,33% 85%,30.5% 40%,28% 95%,25% 45%,22% 90%,19.5% 35%,17% 100%,14% 50%,11% 85%,8.5% 40%,6% 95%,3% 45%,0 80%); }
+.bigband { overflow: hidden; background: var(--paper); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); white-space: nowrap; padding: 10px 0 4px; }
+.bigband div { display: inline-block; animation: marquee 60s linear infinite; font-family: "Anton", var(--display); text-transform: uppercase; font-size: clamp(56px, 9vw, 140px); line-height: 1.1; color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.bigband span { margin: 0 .35em; } .bigband span:nth-child(4n+2) { color: var(--red); -webkit-text-stroke: 0; }
+.bigband span::after { content: "\2022"; margin-left: .7em; color: var(--ink); -webkit-text-stroke: 0; }
+section h2 { position: relative; }
+.card h3 { font-family: "Anton", var(--display); font-weight: 400; font-size: 25px; letter-spacing: .02em; }
+@media (max-width: 640px) { .parade { height: 150px; margin-top: 0; } .walker svg { scale: .58; } .drone svg { scale: .6; } }

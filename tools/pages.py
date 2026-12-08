@@ -5,7 +5,7 @@ HEAD = '''<!DOCTYPE html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s — MODEL CITIZEN</title>
 <meta name="description" content="%s">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=4">
 %s
 </head>
 <body>
@@ -13,7 +13,7 @@ HEAD = '''<!DOCTYPE html>
 '''
 FOOT = '''
 <footer id="foot"></footer>
-%s<script src="assets/site.js?v=3"></script>
+%s<script src="assets/site.js?v=4"></script>
 </body>
 </html>
 '''
@@ -86,7 +86,7 @@ page('world.html', 'The World', 'The District, the valley She says is not there,
   <div class="grid g3" id="people" style="margin-top:30px"></div>
   <div class="card red reveal" style="margin-top:34px"><h3>And Her</h3><p style="margin-top:8px">The Operator. A girl&rsquo;s face on every screen, a red bow, a headset. She is unfailingly polite. She runs the gate, the cameras, the lamps, the riders and the duck. Nobody has seen her anywhere except on a screen.</p></div>
 </div></section>
-''', scripts='''<script src="assets/data.js?v=3"></script>
+''', scripts='''<script src="assets/data.js?v=4"></script>
 <script>
   var notes = ["Has mown this valley for thirty years. Knows the approved map is wrong.", "Fishes off the pier and hums a tune she cannot place.", "Lives in the Long Grass. Knows about the numbers on the wire.", "Keeps bees in the Orchard, and listens to the night channel.", "Stationmaster of a halt where no train is supposed to stop.", "Rows the reservoir over what used to be Lowtown."];
   document.getElementById("people").innerHTML = MC_DATA.npcs.map(function (n, i) { return '<div class="card"><h3>' + n.name + '</h3><span class="tag">' + n.job + '</span><p style="margin-top:8px">' + notes[i] + '</p><p class="mute" style="margin:0">' + n.where + "</p></div>"; }).join("");
@@ -135,7 +135,7 @@ page('database.html', 'Database', 'Every skill, perk, item, quest, act, heist an
   <div class="tabs" id="tabs"></div>
   <div id="view"></div>
 </div></section>
-''', scripts='<script src="assets/data.js?v=3"></script>\n<script src="assets/db.js?v=3"></script>\n')
+''', scripts='<script src="assets/data.js?v=4"></script>\n<script src="assets/db.js?v=4"></script>\n')
 
 # ------------------------------------------------------------------ GUIDE
 page('guide.html', 'How to Play', 'How MODEL CITIZEN works: the day, the night, heat, heists and the keys.', '''

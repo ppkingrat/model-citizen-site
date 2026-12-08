@@ -21,60 +21,127 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (html != null) { e.innerHTML = html; } return e; }
 
 
-  // ---- the parade: citizens walking their approved pets along the bottom of the hero
-  function citizen(c) {
-    var k = 'stroke="#16151a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
-    var hat = c.hat === "cone" ? '<path d="M18 16 L30 -12 L42 16 Z" fill="' + c.hc + '" ' + k + "/>" :
-      c.hat === "cap" ? '<path d="M20 16 V8 Q30 0 40 8 V16 Z" fill="' + c.hc + '" ' + k + '/><rect x="38" y="12" width="12" height="4" rx="2" fill="' + c.hc + '" ' + k + "/>" :
-      '<rect x="21" y="-8" width="18" height="22" rx="2" fill="' + c.hc + '" ' + k + '/><rect x="14" y="12" width="32" height="6" rx="3" fill="' + c.hc + '" ' + k + "/>";
-    return '<g class="bob">' +
-      '<rect class="aa" x="10" y="46" width="9" height="28" rx="4" fill="' + c.shirt + '" ' + k + "/>" +
-      '<rect class="la" x="19" y="76" width="10" height="32" rx="3" fill="' + c.legs + '" ' + k + "/>" +
-      '<rect class="lb" x="31" y="76" width="10" height="32" rx="3" fill="' + c.legs + '" ' + k + "/>" +
-      '<rect x="14" y="42" width="32" height="38" rx="5" fill="' + c.shirt + '" ' + k + "/>" +
-      '<rect x="21" y="14" width="18" height="30" rx="6" fill="' + c.skin + '" ' + k + "/>" +
-      '<circle cx="33" cy="26" r="1.8" fill="#16151a"/><circle cx="38" cy="26" r="1.8" fill="#16151a"/><path d="M31 33 Q35.5 37 39 32.5" fill="none" stroke="#16151a" stroke-width="2" stroke-linecap="round"/>' +
-      hat +
-      '<rect x="41" y="46" width="9" height="24" rx="4" fill="' + c.shirt + '" ' + k + ' transform="rotate(-38 45 48)"/>' +
-      "</g>";
+  // ---- the parade: citizens, approved pets, the crew in white and her hounds along the bottom of the hero
+  var K = 'stroke="#16151a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  var INK = "#16151a";
+  function hatSvg(type, col) {
+    if (type === "top") { return '<rect x="24" y="-18" width="22" height="30" rx="2" fill="' + col + '" ' + K + '/><rect x="25.5" y="3" width="19" height="5" fill="#16151a" opacity=".8"/><rect x="15" y="9" width="40" height="7" rx="3.5" fill="' + col + '" ' + K + "/>"; }
+    if (type === "cone") { return '<path d="M22 15 L35 -20 L48 15 Z" fill="' + col + '" ' + K + '/><path d="M27 3 L43 3" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="35" cy="-20" r="4.5" fill="#fff" ' + K + "/>"; }
+    if (type === "beanie") { return '<path d="M22 19 V11 Q35 -7 48 11 V19 Z" fill="' + col + '" ' + K + '/><circle cx="35" cy="-3" r="5.5" fill="' + col + '" ' + K + "/>"; }
+    if (type === "beret") { return '<ellipse cx="32" cy="11" rx="18" ry="8" fill="' + col + '" ' + K + '/><rect x="33" y="-1" width="3" height="6" rx="1" fill="#16151a"/>'; }
+    return '<path d="M23 21 V15 Q35 3 47 15 V21 Q35 13 23 21 Z" fill="#16151a" ' + K + "/>";
+  }
+  function faceSvg(c) {
+    var eyes = c.glasses ?
+      '<circle cx="30.5" cy="26" r="5" fill="#fff" stroke="#16151a" stroke-width="2.2"/><circle cx="41.5" cy="26" r="5" fill="#fff" stroke="#16151a" stroke-width="2.2"/><path d="M35.5 26 H36.5" stroke="#16151a" stroke-width="2.2"/>' :
+      '<circle cx="30.5" cy="26" r="3.8" fill="#fff" stroke="#16151a" stroke-width="1.6"/><circle cx="41.5" cy="26" r="3.8" fill="#fff" stroke="#16151a" stroke-width="1.6"/>';
+    return '<rect x="23" y="12" width="24" height="33" rx="9" fill="' + c.skin + '" ' + K + "/>" + eyes +
+      '<circle cx="31.5" cy="26.3" r="1.7" fill="#16151a"/><circle cx="42.5" cy="26.3" r="1.7" fill="#16151a"/>' +
+      '<rect x="27" y="33" width="16" height="8.5" rx="3" fill="#fff" stroke="#16151a" stroke-width="2"/><path d="M31 33 v8.5 M35 33 v8.5 M39 33 v8.5 M27 37.2 h16" stroke="#16151a" stroke-width="1.1"/>' +
+      (c.tash ? '<path d="M26 32 Q30.5 27 35 31 Q39.5 27 44 32 Q39.5 34.5 35 32 Q30.5 34.5 26 32 Z" fill="#16151a"/>' : "");
+  }
+  function arm(cls, x, c, extra) {
+    return '<g class="' + cls + '"' + (extra || "") + '><rect x="' + x + '" y="50" width="11" height="32" rx="5.5" fill="' + c.shirt + '" ' + K + '/><circle cx="' + (x + 5.5) + '" cy="84" r="5.5" fill="' + c.skin + '" ' + K + "/></g>";
+  }
+  function citizen(c, lead) {
+    var white = c.crew, skin = white ? "#f4f2ea" : c.skin;
+    var cc = { shirt: c.shirt, skin: skin };
+    var legs = c.dress ?
+      '<g class="la short"><rect x="25" y="104" width="8" height="12" fill="' + skin + '" ' + K + '/><rect x="23" y="113" width="13" height="7" rx="3" fill="#16151a" ' + K + '/></g><g class="lb short"><rect x="37" y="104" width="8" height="12" fill="' + skin + '" ' + K + '/><rect x="35" y="113" width="13" height="7" rx="3" fill="#16151a" ' + K + "/></g>" :
+      '<g class="la"><rect x="22" y="84" width="12" height="32" rx="3" fill="' + c.legs + '" ' + K + '/><rect x="21" y="113" width="16" height="7" rx="3" fill="' + (white ? "#dcd9cf" : INK) + '" ' + K + '/></g><g class="lb"><rect x="36" y="84" width="12" height="32" rx="3" fill="' + c.legs + '" ' + K + '/><rect x="35" y="113" width="16" height="7" rx="3" fill="' + (white ? "#dcd9cf" : INK) + '" ' + K + "/></g>";
+    var torso = '<path d="M14 53 Q14 46 21 46 H49 Q56 46 56 53 L51 88 H19 Z" fill="' + c.shirt + '" ' + K + "/>" +
+      (c.dress ? '<path d="M19 84 L10 108 H60 L51 84 Z" fill="' + c.shirt + '" ' + K + "/>" : "") +
+      (white ? '<path d="M35 47 V86" stroke="#cfccc2" stroke-width="2"/>' : '<rect x="18.5" y="81" width="33" height="6" rx="1" fill="' + (c.belt || INK) + '" stroke="#16151a" stroke-width="2"/>') +
+      (c.tie ? '<path d="M35 47 l-3.5 5 3.5 24 3.5 -24 z" fill="' + c.tie + '" stroke="#16151a" stroke-width="1.6" stroke-linejoin="round"/>' : white ? "" : '<circle cx="35" cy="56" r="1.9" fill="#fff"/><circle cx="35" cy="64" r="1.9" fill="#fff"/><circle cx="35" cy="72" r="1.9" fill="#fff"/>') +
+      (c.collar ? '<path d="M24 46 H46 L42 54 H28 Z" fill="' + c.collar + '" ' + K + "/>" : "");
+    var head = white ? '<circle cx="35" cy="28" r="16" fill="#f4f2ea" ' + K + '/><path d="M24 30 Q35 36 46 30" fill="none" stroke="#cfccc2" stroke-width="2"/>' : faceSvg(c) + hatSvg(c.hat, c.hc);
+    return '<ellipse cx="35" cy="121" rx="25" ry="5" fill="rgba(0,0,0,.4)"/><g class="bob">' + arm("aa", 9, cc) + legs + torso + head +
+      (lead ? arm("", 50, cc, ' transform="rotate(-35 55 54)"') : arm("ab", 50, cc)) + "</g>";
   }
   function pet(kind, x) {
-    var k = 'stroke="#16151a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
-    var hat = function (hx, hy) { return '<rect x="' + (hx + 3) + '" y="' + (hy - 11) + '" width="9" height="11" rx="1" fill="#16151a" ' + k + '/><rect x="' + hx + '" y="' + (hy - 2) + '" width="15" height="3.5" rx="1.5" fill="#16151a" ' + k + '/><rect x="' + (hx + 3) + '" y="' + (hy - 5) + '" width="9" height="2.5" fill="#c8362a"/>'; };
-    var g = '<g transform="translate(' + x + ' 0)"><g class="pet">';
+    var hat = function (hx, hy) { return '<rect x="' + (hx + 3) + '" y="' + (hy - 13) + '" width="10" height="13" rx="1" fill="#16151a" ' + K + '/><rect x="' + (hx - 1) + '" y="' + (hy - 2) + '" width="18" height="4" rx="2" fill="#16151a" ' + K + '/><rect x="' + (hx + 3) + '" y="' + (hy - 6) + '" width="10" height="3" fill="#c8362a"/>'; };
+    var g = '<ellipse cx="' + (x + 26) + '" cy="121" rx="24" ry="4" fill="rgba(0,0,0,.4)"/><g transform="translate(' + x + ' 13)"><g class="pet">';
     if (kind === "duck") {
-      g += '<g class="duck"><rect class="pa" x="14" y="98" width="5" height="9" rx="2" fill="#ef8a17" ' + k + '/><rect class="pb" x="23" y="98" width="5" height="9" rx="2" fill="#ef8a17" ' + k + "/>" +
-        '<rect x="6" y="78" width="30" height="22" rx="9" fill="#ffd21f" ' + k + '/><rect x="24" y="62" width="17" height="19" rx="6" fill="#ffd21f" ' + k + "/>" +
-        '<rect x="39" y="70" width="10" height="6" rx="2.5" fill="#ef8a17" ' + k + '/><circle cx="35" cy="69" r="1.7" fill="#16151a"/>' + hat(25, 62) + "</g>";
+      g += '<g class="duck"><rect class="pa" x="14" y="98" width="6" height="9" rx="2" fill="#ef8a17" ' + K + '/><rect class="pb" x="24" y="98" width="6" height="9" rx="2" fill="#ef8a17" ' + K + "/>" +
+        '<path d="M4 84 L10 78 H34 Q38 78 38 84 V94 Q38 100 32 100 H14 Q6 100 4 84 Z" fill="#ffd21f" ' + K + '/><path d="M12 86 H26 V93 H14 Z" fill="#f0bd0c" stroke="#16151a" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<rect x="24" y="60" width="19" height="21" rx="6" fill="#ffd21f" ' + K + '/><rect x="41" y="69" width="12" height="7" rx="3" fill="#ef8a17" ' + K + '/><circle cx="36" cy="68" r="2" fill="#16151a"/>' + hat(25, 61) + "</g>";
     } else {
       var body = kind === "cat" ? "#7d8088" : "#a9682f", dark = kind === "cat" ? "#5b5e66" : "#6f4119";
-      g += '<rect class="pa" x="8" y="94" width="6" height="13" rx="2" fill="' + dark + '" ' + k + '/><rect class="pb" x="15" y="94" width="6" height="13" rx="2" fill="' + body + '" ' + k + "/>" +
-        '<rect class="pb" x="31" y="94" width="6" height="13" rx="2" fill="' + dark + '" ' + k + '/><rect class="pa" x="38" y="94" width="6" height="13" rx="2" fill="' + body + '" ' + k + "/>" +
-        (kind === "cat" ? '<rect class="tail" x="5" y="60" width="5" height="24" rx="2.5" fill="' + body + '" ' + k + "/>" : '<rect class="tail" x="3" y="70" width="6" height="14" rx="3" fill="' + body + '" ' + k + "/>") +
-        '<rect x="6" y="80" width="40" height="17" rx="4" fill="' + body + '" ' + k + '/><rect x="36" y="64" width="20" height="19" rx="4" fill="' + body + '" ' + k + "/>" +
-        (kind === "cat" ? '<path d="M38 66 L40 57 L45 65 Z M49 65 L53 57 L55 66 Z" fill="' + dark + '" ' + k + '/><circle cx="50" cy="72" r="2.2" fill="#d6e14a" stroke="#16151a" stroke-width="1.2"/>' :
-          '<rect x="52" y="72" width="10" height="9" rx="3" fill="#e2bd8a" ' + k + '/><rect x="36" y="63" width="6" height="12" rx="2.5" fill="' + dark + '" ' + k + '/><circle cx="50" cy="71" r="1.9" fill="#16151a"/><circle cx="61" cy="74" r="1.6" fill="#16151a"/>') +
-        '<rect x="34" y="80" width="5" height="16" rx="2" fill="#c8362a" stroke="#16151a" stroke-width="2"/>' + (kind === "cat" ? "" : hat(39, 64));
+      g += '<rect class="pa" x="8" y="94" width="6" height="13" rx="2" fill="' + dark + '" ' + K + '/><rect class="pb" x="15" y="94" width="6" height="13" rx="2" fill="' + body + '" ' + K + "/>" +
+        '<rect class="pb" x="31" y="94" width="6" height="13" rx="2" fill="' + dark + '" ' + K + '/><rect class="pa" x="38" y="94" width="6" height="13" rx="2" fill="' + body + '" ' + K + "/>" +
+        (kind === "cat" ? '<rect class="tail" x="5" y="58" width="5" height="26" rx="2.5" fill="' + body + '" ' + K + "/>" : '<rect class="tail" x="3" y="70" width="6" height="14" rx="3" fill="' + body + '" ' + K + "/>") +
+        '<rect x="6" y="80" width="40" height="17" rx="4" fill="' + body + '" ' + K + '/><rect x="36" y="63" width="21" height="20" rx="4" fill="' + body + '" ' + K + "/>" +
+        (kind === "cat" ? '<path d="M38 65 L40 55 L46 64 Z M49 64 L54 55 L56 65 Z" fill="' + dark + '" ' + K + '/><circle cx="50" cy="72" r="2.6" fill="#d6e14a" stroke="#16151a" stroke-width="1.3"/>' :
+          '<rect x="53" y="72" width="10" height="9" rx="3" fill="#e2bd8a" ' + K + '/><rect x="36" y="62" width="6" height="13" rx="2.5" fill="' + dark + '" ' + K + '/><circle cx="50" cy="70" r="2" fill="#16151a"/><circle cx="62" cy="74" r="1.7" fill="#16151a"/>') +
+        '<rect x="34" y="80" width="5" height="16" rx="2" fill="#c8362a" stroke="#16151a" stroke-width="2"/>' + hat(39, 63);
     }
     return g + "</g></g>";
   }
+  function hound() {
+    var leg = function (cls, x) { return '<rect class="' + cls + '" x="' + x + '" y="72" width="7" height="48" rx="2" fill="#232b36" ' + K + "/>"; };
+    return '<ellipse cx="62" cy="121" rx="52" ry="5" fill="rgba(0,0,0,.45)"/><g class="hbob">' + leg("ha", 28) + leg("hb", 80) +
+      '<path d="M40 40 L34 14" stroke="#16151a" stroke-width="3" stroke-linecap="round"/><circle class="eye" cx="34" cy="13" r="3.5" fill="#ff3b2f"/>' +
+      '<rect x="18" y="38" width="76" height="38" rx="3" fill="#2f3947" ' + K + '/><path d="M44 38 L52 76 M18 52 H94" stroke="#16151a" stroke-width="1.6" opacity=".7"/>' +
+      '<rect x="86" y="28" width="32" height="26" rx="3" fill="#3a4656" ' + K + '/><rect x="94" y="35" width="20" height="11" rx="2" fill="#16151a"/><circle class="eye" cx="107" cy="40.5" r="4" fill="#ff3b2f"/>' +
+      leg("hb", 38) + leg("ha", 70) + "</g>";
+  }
   function parade(host, before) {
+    var Y = "#ffd21f", B = "#2743a6", R = "#c8362a", G = "#2f8a57", P = "#7a3fb0", T = "#2f9a98", O = "#ef8a17";
     var cast = [
-      { shirt: "#ffd21f", legs: "#2743a6", skin: "#c98a5a", hat: "top", hc: "#c8362a", pets: ["dog"], d: 44, w: -4 },
-      { shirt: "#2f8a57", legs: "#3a2a22", skin: "#7a4a2a", hat: "cone", hc: "#c8362a", pets: ["duck"], d: 58, w: -30 },
-      { shirt: "#7a3fb0", legs: "#22222a", skin: "#e8b48a", hat: "top", hc: "#16151a", pets: [], d: 36, w: -15 },
-      { shirt: "#e3e0d6", legs: "#e3e0d6", skin: "#f0ede4", hat: "cap", hc: "#e3e0d6", pets: [], d: 31, w: -22, rtl: 1 },
-      { shirt: "#2f9a98", legs: "#5a3a22", skin: "#e8b48a", hat: "cone", hc: "#ffd21f", pets: ["cat"], d: 50, w: -41 },
-      { shirt: "#c8362a", legs: "#2743a6", skin: "#c98a5a", hat: "top", hc: "#2743a6", pets: ["dog", "duck"], d: 66, w: -52, rtl: 1 },
-      { shirt: "#ef8a17", legs: "#22222a", skin: "#7a4a2a", hat: "cap", hc: "#2f8a57", pets: [], d: 40, w: -33 }
+      { shirt: "#e0b400", collar: R, legs: B, skin: "#f0c8a0", hat: "beanie", hc: Y, pets: ["duck"], d: 50, w: -6 },
+      { shirt: Y, legs: B, skin: "#c98a5a", hat: "top", hc: R, tash: 1, pets: ["dog"], d: 44, w: -30 },
+      { crew: 1, shirt: "#f4f2ea", legs: "#f4f2ea", pets: [], d: 30, w: -3, rtl: 1 },
+      { crew: 1, shirt: "#f4f2ea", legs: "#f4f2ea", pets: [], d: 30, w: -5.6, rtl: 1 },
+      { shirt: B, dress: 1, skin: "#7a4a2a", hat: "cone", hc: P, pets: ["cat"], d: 56, w: -44 },
+      { hound: 1, d: 64, w: -20, rtl: 1 },
+      { shirt: P, legs: "#22222a", skin: "#e8b48a", hat: "top", hc: B, glasses: 1, tie: R, pets: [], d: 38, w: -17 },
+      { shirt: G, legs: "#5a3a22", skin: "#4a2c18", hat: "beret", hc: R, pets: ["dog", "duck"], d: 62, w: -52 },
+      { shirt: T, dress: 1, skin: "#e8b48a", hat: "none", glasses: 1, pets: [], d: 34, w: -26, rtl: 1 },
+      { shirt: O, legs: B, skin: "#c98a5a", hat: "cone", hc: G, tash: 1, tie: "#16151a", pets: ["duck"], d: 47, w: -38, rtl: 1 },
+      { hound: 1, d: 70, w: -58 }
     ];
     var html = cast.map(function (c) {
-      var wdt = 64 + c.pets.length * 72, lead = "";
-      var pets = c.pets.map(function (p, i) { var x = 74 + i * 66; lead += '<path d="M57 70 Q' + (x + 8) + " 92 " + (x + (p === "duck" ? 30 : 36)) + ' 84" fill="none" stroke="#16151a" stroke-width="2.2" stroke-linecap="round"/>'; return pet(p, x); }).join("");
-      return '<div class="walker' + (c.rtl ? " rtl" : "") + '" style="--d:' + c.d + "s;--w:" + c.w + 's"><svg width="' + Math.round((wdt + 20) * 1.45) + '" height="180" viewBox="0 -14 ' + (wdt + 20) + ' 124" aria-hidden="true">' + lead + pets + citizen(c) + "</svg></div>";
+      var inner, wdt;
+      if (c.hound) { wdt = 124; inner = hound(); } else {
+        wdt = 74 + c.pets.length * 70; var lead = "";
+        var pets = c.pets.map(function (p, i) { var x = 84 + i * 68; lead += '<path d="M72 79 Q' + (x + 4) + " 104 " + (x + (p === "duck" ? 30 : 36)) + ' 97" fill="none" stroke="#16151a" stroke-width="2.4" stroke-linecap="round"/>'; return pet(p, x); }).join("");
+        inner = lead + pets + citizen(c, c.pets.length > 0);
+      }
+      return '<div class="walker' + (c.rtl ? " rtl" : "") + (c.crew ? " crew" : "") + '" style="--d:' + c.d + "s;--w:" + c.w + 's"><svg width="' + Math.round((wdt + 16) * 1.5) + '" height="222" viewBox="-4 -24 ' + (wdt + 16) + ' 148" aria-hidden="true">' + inner + "</svg></div>";
     }).join("");
     var p = el("div", "parade", html); p.setAttribute("aria-hidden", "true");
     host.insertBefore(p, before);
+  }
+  // her drones, sweeping the sky above the headline
+  function sky(host) {
+    var drone = function (top, d, w, rtl, s) {
+      return '<div class="drone' + (rtl ? " rtl" : "") + '" style="top:' + top + "%;--d:" + d + "s;--w:" + w + "s;--s:" + s + '"><svg width="150" height="300" viewBox="0 0 100 200" aria-hidden="true">' +
+        '<defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".42"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>' +
+        '<g class="dbob"><path class="beam" d="M50 34 L14 196 H86 Z" fill="url(#beam)"/>' +
+        '<path d="M14 16 H86" stroke="#16151a" stroke-width="5" stroke-linecap="round"/><path d="M14 16 V10 M86 16 V10" stroke="#16151a" stroke-width="3"/>' +
+        '<ellipse class="rotor" cx="14" cy="9" rx="15" ry="3" fill="#e9e4d6" opacity=".75"/><ellipse class="rotor" cx="86" cy="9" rx="15" ry="3" fill="#e9e4d6" opacity=".75"/>' +
+        '<rect x="33" y="12" width="34" height="16" rx="6" fill="#2a303c" ' + K + '/><path d="M38 28 L34 36 M62 28 L66 36" stroke="#16151a" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="50" cy="30" r="7" fill="#16151a"/><circle class="eye" cx="50" cy="30" r="3.6" fill="#ff3b2f"/></g></svg></div>';
+    };
+    var s = el("div", "sky", drone(9, 46, -8, 0, 1) + drone(26, 62, -40, 1, .72) + drone(3, 54, -27, 0, .55));
+    s.setAttribute("aria-hidden", "true");
+    host.insertBefore(s, host.querySelector(".wrap"));
+  }
+  // the eye on her posters: it follows the pointer
+  function eyeBadge(host) {
+    var ring = "ORDERLY CIVIC SOLUTIONS • SHE IS ALWAYS WATCHING • ";
+    var b = el("div", "eyebadge", '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ringpath" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>' +
+      '<circle cx="100" cy="100" r="96" fill="#f7f2e5" stroke="#16151a" stroke-width="4"/><circle cx="100" cy="100" r="60" fill="none" stroke="#16151a" stroke-width="2"/>' +
+      '<g class="ring"><text font-size="15.5" letter-spacing="2.2" fill="#16151a"><textPath href="#ringpath">' + ring + "</textPath></text></g>" +
+      '<path d="M52 100 Q100 58 148 100 Q100 142 52 100 Z" fill="#fff" stroke="#16151a" stroke-width="4" stroke-linejoin="round"/>' +
+      '<g class="iris"><circle cx="100" cy="100" r="19" fill="#c8362a" stroke="#16151a" stroke-width="3"/><circle cx="100" cy="100" r="8" fill="#16151a"/><circle cx="106" cy="94" r="3" fill="#fff"/></g></svg>');
+    host.appendChild(b);
+    var iris = b.querySelector(".iris");
+    window.addEventListener("mousemove", function (e) {
+      var r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), m = Math.max(1, Math.hypot(dx, dy));
+      var k = Math.min(1, m / 260); iris.style.transform = "translate(" + (dx / m * 20 * k).toFixed(1) + "px," + (dy / m * 11 * k).toFixed(1) + "px)";
+      if (bg) { bg.style.setProperty("--px", ((e.clientX / innerWidth - .5) * -18).toFixed(1) + "px"); }
+    }, { passive: true });
   }
 
   // ---- top bar and progress line
@@ -109,7 +176,9 @@
     head.insertBefore(el("div", "ph-shade"), head.firstChild); head.insertBefore(bg, head.firstChild);
     var line = TICK.map(function (t) { return "<span>" + t + "</span>"; }).join("");
     head.appendChild(el("div", "ticker", "<div>" + line + line + line + line + "</div>"));
-    if (here !== "legal.html") { parade(head, head.lastChild); }
+    if (here !== "legal.html") { parade(head, head.lastChild); sky(head); }
+    if (window.innerWidth > 900) { eyeBadge(head); }
+    var tear = el("div", "tear"); head.parentNode.insertBefore(tear, head.nextSibling);
     var pc = document.getElementById("phclock");
     var tickClock = function () { var d = new Date(); pc.textContent = "REC " + [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) { return (n < 10 ? "0" : "") + n; }).join(":"); };
     tickClock(); setInterval(tickClock, 1000);
@@ -121,6 +190,8 @@
     var imgs = STRIP.map(function (n) { return '<img src="' + IMG + n + '.jpg" alt="In-game screenshot" loading="lazy" data-zoom>'; }).join("");
     var strip = el("div", "strip", '<div class="wrap"><div><span class="kicker">Camera roll</span><h2>Straight from the game</h2></div><span class="tag line">Unedited screenshots &middot; v0.9.4</span></div><div class="strip-track">' + imgs + imgs + "</div>");
     foot.parentNode.insertBefore(strip, foot);
+    var words = "<span>Smile</span><span>Clock in</span><span>It is all recorded</span><span>Thank you for your cooperation</span>";
+    foot.parentNode.insertBefore(el("div", "bigband", "<div>" + words + words + words + words + "</div>"), strip);
   }
 
   // ---- footer
