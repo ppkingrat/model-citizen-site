@@ -5,7 +5,8 @@ HEAD = '''<!DOCTYPE html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s — MODEL CITIZEN</title>
 <meta name="description" content="%s">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=4">
+%s
+<link rel="stylesheet" href="assets/site.css?v=5">
 %s
 </head>
 <body>
@@ -13,14 +14,27 @@ HEAD = '''<!DOCTYPE html>
 '''
 FOOT = '''
 <footer id="foot"></footer>
-%s<script src="assets/site.js?v=4"></script>
+%s<script src="assets/site.js?v=5"></script>
 </body>
 </html>
 '''
 
 
+CARDS = ['database', 'game', 'guide', 'index', 'roadmap', 'world']
+ICONS = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'
+def social(name, title, desc):
+    key = name[:-5]; img = key if key in CARDS else 'index'
+    url = 'https://filth.bar/' + name
+    if name == '404.html':
+        return '<meta name="robots" content="noindex">\n' + ICONS
+    return ('<link rel="canonical" href="%s">\n<meta property="og:type" content="website"><meta property="og:site_name" content="MODEL CITIZEN"><meta property="og:url" content="%s">\n'
+            '<meta property="og:title" content="%s"><meta property="og:description" content="%s">\n'
+            '<meta property="og:image" content="https://filth.bar/assets/share/%s.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MODEL CITIZEN: a screenshot from the game with the page headline">\n'
+            '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="https://filth.bar/assets/share/%s.jpg">\n'
+            '<meta name="theme-color" content="#0d0e13">\n') % (url, url, title, desc, img, title, desc, img) + ICONS
+
 def page(name, title, desc, body, style='', scripts=''):
-    open(name, 'w', encoding='utf-8').write(HEAD % (title, desc, style) + body + FOOT % scripts)
+    open(name, 'w', encoding='utf-8').write(HEAD % (title, desc, social(name, title + ' — MODEL CITIZEN', desc), style) + body + FOOT % scripts)
 
 
 # ------------------------------------------------------------------ WORLD
@@ -86,7 +100,7 @@ page('world.html', 'The World', 'The District, the valley She says is not there,
   <div class="grid g3" id="people" style="margin-top:30px"></div>
   <div class="card red reveal" style="margin-top:34px"><h3>And Her</h3><p style="margin-top:8px">The Operator. A girl&rsquo;s face on every screen, a red bow, a headset. She is unfailingly polite. She runs the gate, the cameras, the lamps, the riders and the duck. Nobody has seen her anywhere except on a screen.</p></div>
 </div></section>
-''', scripts='''<script src="assets/data.js?v=4"></script>
+''', scripts='''<script src="assets/data.js?v=5"></script>
 <script>
   var notes = ["Has mown this valley for thirty years. Knows the approved map is wrong.", "Fishes off the pier and hums a tune she cannot place.", "Lives in the Long Grass. Knows about the numbers on the wire.", "Keeps bees in the Orchard, and listens to the night channel.", "Stationmaster of a halt where no train is supposed to stop.", "Rows the reservoir over what used to be Lowtown."];
   document.getElementById("people").innerHTML = MC_DATA.npcs.map(function (n, i) { return '<div class="card"><h3>' + n.name + '</h3><span class="tag">' + n.job + '</span><p style="margin-top:8px">' + notes[i] + '</p><p class="mute" style="margin:0">' + n.where + "</p></div>"; }).join("");
@@ -135,7 +149,7 @@ page('database.html', 'Database', 'Every skill, perk, item, quest, act, heist an
   <div class="tabs" id="tabs"></div>
   <div id="view"></div>
 </div></section>
-''', scripts='<script src="assets/data.js?v=4"></script>\n<script src="assets/db.js?v=4"></script>\n')
+''', scripts='<script src="assets/data.js?v=5"></script>\n<script src="assets/db.js?v=5"></script>\n')
 
 # ------------------------------------------------------------------ GUIDE
 page('guide.html', 'How to Play', 'How MODEL CITIZEN works: the day, the night, heat, heists and the keys.', '''
