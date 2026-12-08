@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MODEL CITIZEN — She is always watching</title>
+<meta name="description" content="MODEL CITIZEN: a multiplayer double-life game. Be the perfect citizen by day. Be something else after the bell.">
+<meta property="og:title" content="MODEL CITIZEN">
+<meta property="og:description" content="Be the perfect citizen by day. Be something else after the bell.">
+<meta property="og:image" content="https://filth.bar/assets/img/her.jpg">
+<meta name="theme-color" content="#14161c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  html, body { height: 100%; }
+  body { background: #07080b; color: var(--paper); overflow: hidden; }
+  body::before { display: none; }
+  #stage { position: fixed; inset: 0; overflow: hidden; background: #07080b; }
+  #her { position: absolute; inset: -5%; background: url("assets/img/her.jpg") center 42% / cover no-repeat; filter: saturate(.92) contrast(1.06); transform: scale(1.04); will-change: transform; transition: filter .5s; }
+  #stage.asleep #her { filter: saturate(0) brightness(.22) contrast(1.3) blur(3px); }
+  .ghost { position: absolute; inset: -5%; background: url("assets/img/her.jpg") center 42% / cover no-repeat; mix-blend-mode: screen; opacity: 0; pointer-events: none; }
+  .ghost.r { filter: sepia(1) saturate(8) hue-rotate(-40deg); } .ghost.b { filter: sepia(1) saturate(8) hue-rotate(160deg); }
+  #stage.glitch .ghost.r { opacity: .55; transform: translate(14px, -3px) scale(1.04); clip-path: inset(18% 0 52% 0); }
+  #stage.glitch .ghost.b { opacity: .55; transform: translate(-16px, 4px) scale(1.04); clip-path: inset(58% 0 14% 0); }
+  #stage.glitch #her { transform: scale(1.04) translateX(-6px) skewX(.6deg); }
+  .scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.26) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+  .roll { position: absolute; left: 0; right: 0; height: 22vh; top: -22vh; background: linear-gradient(180deg, transparent, rgba(255,255,255,.07), transparent); animation: roll 7s linear infinite; pointer-events: none; }
+  @keyframes roll { to { top: 110vh; } }
+  .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(0,0,0,.82) 100%); }
+  .hud { position: absolute; font-family: "Bebas"; letter-spacing: .14em; font-size: clamp(15px, 1.5vw, 22px); text-shadow: 0 0 8px rgba(0,0,0,.9); z-index: 5; }
+  .tl { top: 22px; left: 26px; } .tr { top: 22px; right: 26px; text-align: right; } .bl { bottom: 22px; left: 26px; } .br { bottom: 22px; right: 26px; text-align: right; }
+  .hud .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #e0322b; margin-right: 8px; animation: rec 1.4s infinite; vertical-align: 1px; }
+  .hud small { display: block; font-family: "Elite"; letter-spacing: .02em; font-size: .72em; opacity: .8; }
+  .corner { position: absolute; width: 46px; height: 46px; border: 3px solid rgba(244,238,223,.75); z-index: 4; pointer-events: none; }
+  .c1 { top: 14px; left: 14px; border-right: 0; border-bottom: 0; } .c2 { top: 14px; right: 14px; border-left: 0; border-bottom: 0; }
+  .c3 { bottom: 14px; left: 14px; border-right: 0; border-top: 0; } .c4 { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+  #center { position: absolute; left: 0; right: 0; bottom: 11vh; text-align: center; z-index: 6; padding: 0 5vw; }
+  #title { font-size: clamp(64px, 12.5vw, 190px); letter-spacing: .05em; color: var(--paper); text-shadow: 5px 5px 0 var(--red), 0 0 40px rgba(0,0,0,.9); opacity: 0; transform: translateY(18px); transition: opacity 1.2s, transform 1.2s; }
+  #tagline { font-family: "Elite"; font-size: clamp(16px, 1.9vw, 24px); margin: 6px 0 26px; opacity: 0; transition: opacity 1.2s .5s; text-shadow: 0 0 12px #000; }
+  #stage.awake #title, #stage.awake #tagline { opacity: 1; transform: none; }
+  #cta { opacity: 0; pointer-events: none; transition: opacity 1s 1.4s; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+  #stage.awake #cta { opacity: 1; pointer-events: auto; }
+  #cta .btn { border-color: var(--paper); box-shadow: 5px 5px 0 rgba(244,238,223,.9); }
+  #cta .btn.ghost { background: rgba(10,10,12,.7); color: var(--paper); }
+  #caption { position: absolute; left: 50%; top: 13vh; transform: translateX(-50%); z-index: 6; max-width: min(900px, 88vw); text-align: center; font-family: "Elite"; font-size: clamp(18px, 2.3vw, 30px); background: rgba(8,8,10,.78); border-left: 6px solid var(--red); padding: 12px 22px; opacity: 0; transition: opacity .4s; }
+  #caption.on { opacity: 1; }
+  #caption b { font-family: "Bebas"; letter-spacing: .16em; color: #e8685b; font-weight: 400; display: block; font-size: .62em; }
+  #gate { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; background: rgba(4,4,6,.55); transition: opacity .7s; padding: 0 6vw; }
+  #stage.awake #gate { opacity: 0; pointer-events: none; }
+  #gate .big { font-family: "Bebas"; font-size: clamp(40px, 7vw, 96px); letter-spacing: .08em; animation: flick 3.2s infinite; }
+  #gate .sub { font-family: "Elite"; font-size: clamp(15px, 1.6vw, 20px); opacity: .85; margin-top: 10px; }
+  #gate .ring { width: 92px; height: 92px; border: 3px solid var(--paper); border-radius: 50%; margin-bottom: 26px; position: relative; animation: pulse 2s infinite; }
+  #gate .ring::after { content: ""; position: absolute; inset: 26px; border-radius: 50%; background: #e0322b; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(244,238,223,.5); } 100% { box-shadow: 0 0 0 30px rgba(244,238,223,0); } }
+  @keyframes flick { 0%, 91%, 100% { opacity: 1; } 92% { opacity: .35; } 94% { opacity: 1; } 96% { opacity: .5; } }
+  #mute { position: absolute; z-index: 7; bottom: 60px; right: 26px; background: rgba(8,8,10,.7); color: var(--paper); border: 2px solid var(--paper); font-family: "Bebas"; letter-spacing: .12em; font-size: 16px; padding: 5px 12px 2px; cursor: pointer; opacity: 0; transition: opacity 1s; }
+  #stage.awake #mute { opacity: 1; }
+  #skip { position: absolute; z-index: 11; top: 22px; left: 50%; transform: translateX(-50%); color: var(--paper); font-family: "Bebas"; letter-spacing: .14em; font-size: 17px; text-decoration: none; opacity: .7; border-bottom: 1px solid; }
+  #stage.awake #skip { display: none; }
+  @media (max-width: 640px) { #skip { top: auto; bottom: 86px; font-size: 15px; } }
+  @media (max-width: 700px) { .tr, .br { display: none; } #center { bottom: 9vh; } }
+  @media (prefers-reduced-motion: reduce) { .roll, #gate .big, #gate .ring { animation: none; } }
+</style>
+</head>
+<body>
+<div id="stage" class="asleep">
+  <div id="her"></div><div class="ghost r"></div><div class="ghost b"></div>
+  <div class="scan"></div><div class="roll"></div><div class="vig"></div>
+  <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+
+  <div class="hud tl"><span class="dot"></span>LIVE &middot; CAM 31<small>Orderly Civic Solutions</small></div>
+  <div class="hud tr"><span id="clock">00:00:00</span><small>District time</small></div>
+  <div class="hud bl">CITIZEN <span id="cit">000000</span><small>Joy rating: <span id="joy">0</span> &middot; watched for <span id="watched">0:00</span></small></div>
+  <div class="hud br">STATUS: <span id="status">UNREGISTERED</span><small id="status2">Please remain where you are.</small></div>
+
+  <div id="caption"><b>THE OPERATOR</b><span id="capText"></span></div>
+
+  <div id="center">
+    <h1 id="title">MODEL CITIZEN</h1>
+    <p id="tagline">Be the perfect citizen by day. Be something else after the bell.</p>
+    <div id="cta">
+      <a class="btn" href="game.html">Enter the District</a>
+      <a class="btn ghost" href="roadmap.html">Roadmap to 2029</a>
+      <a class="btn ghost" href="database.html">The Database</a>
+    </div>
+  </div>
+  <button id="mute" type="button">SOUND: ON</button>
+
+  <div id="gate" role="button" tabindex="0" aria-label="Report for duty">
+    <div class="ring"></div>
+    <div class="big">REPORT FOR DUTY</div>
+    <div class="sub">Click anywhere. She would like a word. (Sound on.)</div>
+  </div>
+  <a id="skip" href="game.html">skip to the site</a>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById("stage"), her = document.getElementById("her");
+  var lines = [
+    ["vo_menu_1", "Orderly Civic Solutions thanks you for your continued compliance."],
+    ["vo_pa_12", "If you feel watched, that is correct."],
+    ["vo_off_1", "Stay a citizen. It's the best thing you'll ever be."],
+    ["vo_pa_17", "Associates are reminded to smile at the cameras. The cameras are smiling at you."],
+    ["vo_pa_11", "The exits are for staff only. You are not staff."],
+    ["vo_pa_6", "Smiling is encouraged, but not required. It is being recorded."],
+    ["vo_off_6", "Your neighbours are watching. Wave to them."],
+    ["vo_pa_14", "Orderly Civic Solutions. We put people in their place."],
+    ["vo_pa_18", "Thank you for your patience. Your patience has been recorded."],
+    ["vo_off_7", "Off time ends when I say it ends."]
+  ];
+  var muted = false, idx = 0, audio = null, awake = false, start = 0, cap = document.getElementById("caption"), capText = document.getElementById("capText");
+  document.getElementById("cit").textContent = String(100000 + Math.floor(Math.random() * 899999));
+
+  function glitch(ms) { stage.classList.add("glitch"); setTimeout(function () { stage.classList.remove("glitch"); }, ms || 160); }
+  function type(text) {
+    capText.textContent = ""; cap.classList.add("on");
+    var i = 0, t = setInterval(function () { capText.textContent = text.slice(0, ++i); if (i >= text.length) { clearInterval(t); } }, 34);
+  }
+  function speak() {
+    if (!awake) { return; }
+    var l = lines[idx % lines.length]; idx++;
+    glitch(220); type(l[1]);
+    var wait = 2600 + l[1].length * 62;
+    if (!muted) {
+      audio = new Audio("assets/audio/" + l[0] + ".mp3"); audio.volume = 0.9;
+      audio.play().catch(function () {});
+      audio.addEventListener("ended", function () { setTimeout(function () { cap.classList.remove("on"); }, 900); });
+    } else { setTimeout(function () { cap.classList.remove("on"); }, wait); }
+    setTimeout(speak, wait + 5200);
+  }
+  function wake() {
+    if (awake) { return; }
+    awake = true; start = Date.now();
+    stage.classList.remove("asleep"); stage.classList.add("awake"); glitch(420);
+    document.getElementById("status").textContent = "OBSERVED";
+    document.getElementById("status2").textContent = "Thank you for your cooperation.";
+    setTimeout(speak, 900);
+  }
+  document.getElementById("gate").addEventListener("click", wake);
+  document.getElementById("gate").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { wake(); } });
+  document.getElementById("mute").addEventListener("click", function () {
+    muted = !muted; this.textContent = "SOUND: " + (muted ? "OFF" : "ON");
+    if (muted && audio) { audio.pause(); }
+  });
+
+  // She follows you: the picture leans toward the pointer
+  var tx = 0, ty = 0, cx = 0, cy = 0;
+  window.addEventListener("mousemove", function (e) { tx = (e.clientX / innerWidth - 0.5) * -26; ty = (e.clientY / innerHeight - 0.5) * -16; });
+  (function loop() { cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; if (!stage.classList.contains("glitch")) { her.style.transform = "scale(1.04) translate(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px)"; } requestAnimationFrame(loop); })();
+
+  // the readouts
+  setInterval(function () {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    document.getElementById("clock").textContent = p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+    if (awake) {
+      var s = Math.floor((Date.now() - start) / 1000);
+      document.getElementById("watched").textContent = Math.floor(s / 60) + ":" + p(s % 60);
+      document.getElementById("joy").textContent = Math.min(99, Math.floor(s / 3));
+    }
+  }, 500);
+  setInterval(function () { if (Math.random() < 0.3) { glitch(90 + Math.random() * 160); } }, 2300);
+})();
+</script>
+</body>
+</html>
