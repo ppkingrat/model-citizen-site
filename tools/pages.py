@@ -35,6 +35,13 @@ page('world.html', 'The World', 'The District, the valley She says is not there,
       <p>The shifts are party games for one to ten players: stand in the Lineup and do not get picked out, clock in, patrol curfew, have Mandatory Fun, and go to bed at Lights Out.</p>
       <span class="tag">Hall of Citizens</span><span class="tag">The Courtyard</span><span class="tag">Your flat</span><span class="tag">The Job Board</span></div>
   </div>
+  <div class="gallery">
+    <figure class="reveal"><img src="assets/img/court_2_citizens.jpg" alt="The courtyard" loading="lazy" data-zoom><figcaption>The courtyard. Keep off the grass.</figcaption></figure>
+    <figure class="reveal"><img src="assets/img/hub_05_facade.jpg" alt="Her screen on the facade" loading="lazy" data-zoom><figcaption>You are a citizen. You are happy.</figcaption></figure>
+    <figure class="reveal"><img src="assets/img/home_8_placed.jpg" alt="Your flat" loading="lazy" data-zoom><figcaption>Your flat. Furniture comes from the Catalogue.</figcaption></figure>
+    <figure class="h reveal"><img src="assets/img/face_5_mid.jpg" alt="Citizens lined up" loading="lazy" data-zoom><figcaption>Off time. Everybody is accounted for.</figcaption></figure>
+    <figure class="h reveal"><img src="assets/img/08_BigScreenFar.jpg" alt="Her face on the big screen" loading="lazy" data-zoom><figcaption>She knows your name.</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -49,6 +56,9 @@ page('world.html', 'The World', 'The District, the valley She says is not there,
     <figure class="reveal"><img class="shot" src="assets/img/d_11i_nan_pier.jpg" alt="Old Nan's pier" loading="lazy"><figcaption>Stillwater Pier. Old Nan is humming something.</figcaption></figure>
     <figure class="reveal"><img class="shot" src="assets/img/e_17_on_horseback.jpg" alt="Riding a horse in the east" loading="lazy"><figcaption>The east is a long way. Borrow a horse.</figcaption></figure>
     <figure class="reveal"><img class="shot" src="assets/img/e_08_lowtown_from_jetty.jpg" alt="Lowtown from the jetty" loading="lazy"><figcaption>There was a town. It is under the reservoir.</figcaption></figure>
+    <figure class="reveal"><img class="shot" src="assets/img/d_11c_bridge.jpg" alt="The Old Bridge" loading="lazy"><figcaption>The Old Bridge. The river is slow here.</figcaption></figure>
+    <figure class="reveal"><img class="shot" src="assets/img/e_12_scarecrow.jpg" alt="The High Field" loading="lazy"><figcaption>The High Field. Something is keeping the crows off.</figcaption></figure>
+    <figure class="reveal"><img class="shot" src="assets/img/e_13_mast.jpg" alt="The mast" loading="lazy"><figcaption>The Mast. It is how her voice gets everywhere.</figcaption></figure>
   </div>
 </div></section>
 
@@ -85,21 +95,21 @@ page('world.html', 'The World', 'The District, the valley She says is not there,
 
 
 # ------------------------------------------------------------------ ROADMAP
-def tl(cls, when, title, intro, items, tag=None):
+def tl(cls, when, title, intro, items, tag=None, img=None):
     t = (' <span class="tag %s">%s</span>' % tag) if tag else ''
-    return '<div class="tl %s reveal"><span class="when">%s</span>%s<h3>%s</h3><p style="margin-top:8px">%s</p><ul>%s</ul></div>' % (cls, when, t, title, intro, ''.join('<li>%s</li>' % i for i in items))
+    return '<div class="tl %s reveal"><span class="when">%s</span>%s<h3>%s</h3><p style="margin-top:8px">%s</p><ul>%s</ul>%s</div>' % (cls + ('' if cls else ' plan'), when, t, title, intro, ''.join('<li>%s</li>' % i for i in items), ('<figure><img src="assets/img/%s.jpg" alt="%s" loading="lazy" data-zoom></figure>' % (img, title)) if img else '')
 
 
 road = ''.join([
-    tl('done', '2026 &middot; shipped', 'The District', 'The party game it started as.', ['Five shifts for 1 to 10 players: the Lineup, Clock-In, Curfew Patrol, Mandatory Fun, Lights Out', 'Your flat, the Catalogue, furniture and wardrobe', 'Steam friends and invites, voice chat'], ('green', 'Done')),
-    tl('done', '2026 &middot; shipped', 'The Valley and the Story', 'The gate opens.', ['The valley: lake, river, pond, bridge, orchard, railway, reservoir', 'Eleven skills to level 117, 141 items, six people with jobs and quests', 'Story Mode: eight voiced chapters', 'Horses, the Watchdog, the Underbank and the drain'], ('green', 'Done')),
-    tl('now', 'December 2026 &middot; version 0.9.4', 'After the Bell', 'The game gets teeth. This is the build that exists today.', ['Night, heat stars, mounted wardens, the impound crate, breath', 'Three heists: the Kennel, the Gatehouse, the Depot', 'The Acts: a five-act main line through the valley', 'The tunnel, Seven&rsquo;s Camp, the radio and Trust', 'The Old Road: wrecks, drones, and the first combat', 'A proper map, a minimap, and a HUD you can read'], ('red', 'You are here')),
-    tl('', 'Early 2027 &middot; planned', 'Version 1.0: The Marshal', 'The valley, finished. The target for a first public release.', ['The Warden Marshal as a real enemy with tells and a counter', 'Heist four: the Relay. Take her voice off the air', 'Crew rescue: free a friend before they are led away', 'More ways out: tripwire, lamp-cutter, decoy whistle', 'Foot patrols, night parcels, and a fuller middle of the map', 'One panel style across the whole HUD'], ('line', 'Planned')),
-    tl('', 'Mid 2027 &middot; planned', 'Camp and Craft', 'A home that is yours, not hers.', ['Build Seven&rsquo;s camp: cookfire, workbench, stable, forge, shared chest', 'Three tiers of crafting and five gear slots', 'Food that matters: eight meals with different effects', 'The Quarry and the Fence Line: ore, and the Tower in the distance', 'Weather, and drones that hunt by day'], ('line', 'Planned')),
-    tl('', 'Late 2027 &middot; planned', 'Crews', 'Ten of you, properly.', ['Crews with a shared camp, chest and trust', 'Heists that scale with the number of hands', 'Deputy Night: some of you ride as wardens for rating, the rest run', 'Wanted posters, bounties and a crew ledger', 'Dedicated servers you can leave running'], ('line', 'Planned')),
-    tl('', '2028 &middot; planned', 'The Districts', 'The wall turns out to be one of many.', ['A second district with its own Operator, rules and shifts', 'New country between them: marsh, coast, the ash fields', 'Boats, wagons and seasons', 'Player housing outside the wall', 'Trade between districts, and smuggling routes to run it'], ('line', 'Planned')),
-    tl('', 'Late 2028 &middot; planned', 'Loyalists and Outsiders', 'Pick a side. Or sell to both.', ['Two full progression paths: rise in the Ministry, or rise against it', 'Raids on her infrastructure: masts, depots, relay stations', 'Territory: what a crew holds, a crew keeps supplied', 'A living economy with player-run stalls'], ('line', 'Planned')),
-    tl('', '2029 &middot; planned', 'One World', 'Everybody under the same sky.', ['A shared, persistent world: many districts, hundreds of citizens', 'World events: curfews, purges, festivals, the trains', 'The Tower: the long endgame', 'Creator tools: build your own shifts and districts'], ('line', 'Planned')),
+    tl('done', '2026 &middot; shipped', 'The District', 'The party game it started as.', ['Five shifts for 1 to 10 players: the Lineup, Clock-In, Curfew Patrol, Mandatory Fun, Lights Out', 'Your flat, the Catalogue, furniture and wardrobe', 'Steam friends and invites, voice chat'], ('green', 'Done'), '03_Wide'),
+    tl('done', '2026 &middot; shipped', 'The Valley and the Story', 'The gate opens.', ['The valley: lake, river, pond, bridge, orchard, railway, reservoir', 'Eleven skills to level 117, 141 items, six people with jobs and quests', 'Story Mode: eight voiced chapters', 'Horses, the Watchdog, the Underbank and the drain'], ('green', 'Done'), 'd_11k_high_view'),
+    tl('now', 'December 2026 &middot; version 0.9.4', 'After the Bell', 'The game gets teeth. This is the build that exists today.', ['Night, heat stars, mounted wardens, the impound crate, breath', 'Three heists: the Kennel, the Gatehouse, the Depot', 'The Acts: a five-act main line through the valley', 'The tunnel, Seven&rsquo;s Camp, the radio and Trust', 'The Old Road: wrecks, drones, and the first combat', 'A proper map, a minimap, and a HUD you can read'], ('red', 'You are here'), 'd_22b_wardens'),
+    tl('', 'Early 2027 &middot; planned', 'Version 1.0: The Marshal', 'The valley, finished. The target for a first public release.', ['The Warden Marshal as a real enemy with tells and a counter', 'Heist four: the Relay. Take her voice off the air', 'Crew rescue: free a friend before they are led away', 'More ways out: tripwire, lamp-cutter, decoy whistle', 'Foot patrols, night parcels, and a fuller middle of the map', 'One panel style across the whole HUD'], ('line', 'Planned'), 's_10_c6_riders'),
+    tl('', 'Mid 2027 &middot; planned', 'Camp and Craft', 'A home that is yours, not hers.', ['Build Seven&rsquo;s camp: cookfire, workbench, stable, forge, shared chest', 'Three tiers of crafting and five gear slots', 'Food that matters: eight meals with different effects', 'The Quarry and the Fence Line: ore, and the Tower in the distance', 'Weather, and drones that hunt by day'], ('line', 'Planned'), 'd_41_cooking_fire'),
+    tl('', 'Late 2027 &middot; planned', 'Crews', 'Ten of you, properly.', ['Crews with a shared camp, chest and trust', 'Heists that scale with the number of hands', 'Deputy Night: some of you ride as wardens for rating, the rest run', 'Wanted posters, bounties and a crew ledger', 'Dedicated servers you can leave running'], ('line', 'Planned'), 'court_2_citizens'),
+    tl('', '2028 &middot; planned', 'The Districts', 'The wall turns out to be one of many.', ['A second district with its own Operator, rules and shifts', 'New country between them: marsh, coast, the ash fields', 'Boats, wagons and seasons', 'Player housing outside the wall', 'Trade between districts, and smuggling routes to run it'], ('line', 'Planned'), 'e_14_wide_east'),
+    tl('', 'Late 2028 &middot; planned', 'Loyalists and Outsiders', 'Pick a side. Or sell to both.', ['Two full progression paths: rise in the Ministry, or rise against it', 'Raids on her infrastructure: masts, depots, relay stations', 'Territory: what a crew holds, a crew keeps supplied', 'A living economy with player-run stalls'], ('line', 'Planned'), 'e_13_mast'),
+    tl('', '2029 &middot; planned', 'One World', 'Everybody under the same sky.', ['A shared, persistent world: many districts, hundreds of citizens', 'World events: curfews, purges, festivals, the trains', 'The Tower: the long endgame', 'Creator tools: build your own shifts and districts'], ('line', 'Planned'), 's_13_c3_valley'),
 ])
 page('roadmap.html', 'Roadmap to 2029', 'Where MODEL CITIZEN is going, from a party game in a white hall to one shared world.', '''
 <div class="pagehead"><div class="wrap"><span class="kicker">Roadmap</span><h1>From one white hall<br>to one whole world.</h1><p>MODEL CITIZEN started as a party game about standing in a line. It is becoming a place: a wilderness outside a wall, on the way to a shared world of many districts. This is the plan, year by year.</p></div></div>
@@ -133,6 +143,11 @@ page('guide.html', 'How to Play', 'How MODEL CITIZEN works: the day, the night, 
 
 <section><div class="wrap">
   <span class="kicker">Your first hour</span><h2 class="reveal">Start here</h2>
+  <div class="gallery">
+    <figure class="reveal"><img src="assets/img/run_r1_a.jpg" alt="A shift in the hall" loading="lazy" data-zoom><figcaption>1. Work a shift.</figcaption></figure>
+    <figure class="reveal"><img src="assets/img/d_03_exchange_stall.jpg" alt="The Exchange stall by the gate" loading="lazy" data-zoom><figcaption>2. Out the gate. The Exchange is right there.</figcaption></figure>
+    <figure class="reveal"><img src="assets/img/d_06_bite.jpg" alt="A fish on the line" loading="lazy" data-zoom><figcaption>3. Follow the card. Catch something.</figcaption></figure>
+  </div>
   <div class="grid g2" style="margin-top:28px">
     <div class="card reveal"><h3>1. Work a shift</h3><p style="margin-top:8px">Walk to the Job Board in the courtyard and press E. Any shift earns a DAY PASS, even if you lose.</p></div>
     <div class="card reveal"><h3>2. Go out the gate</h3><p style="margin-top:8px">Your pass only counts down while you are outside. Talk to Mr Fenn, just left of the gate. He starts everything.</p></div>
@@ -163,6 +178,10 @@ page('guide.html', 'How to Play', 'How MODEL CITIZEN works: the day, the night, 
 
 <section class="dark"><div class="wrap">
   <span class="kicker">When they come for you</span><h2 class="reveal">Getting away</h2>
+  <div class="gallery" style="margin-bottom:44px">
+    <figure class="h reveal"><img src="assets/img/s_09_c6_dusk.jpg" alt="Dusk in the valley" loading="lazy" data-zoom><figcaption>Dusk. Her lamps come on along the paths.</figcaption></figure>
+    <figure class="h reveal"><img src="assets/img/s_15_c7_horse.jpg" alt="Mounted wardens at night" loading="lazy" data-zoom><figcaption>Two stars. The riders are down off the ridge.</figcaption></figure>
+  </div>
   <div class="grid g3" style="margin-top:28px">
     <div class="reveal"><h3>Water</h3><p style="margin-top:8px">A horse wades at half speed. Cross a river and you have bought yourself a lead.</p></div>
     <div class="reveal"><h3>Long grass</h3><p style="margin-top:8px">Stand completely still in it and they ride straight past. Move and they have you.</p></div>

@@ -40,8 +40,9 @@
   #stage.awake #title, #stage.awake #tagline { opacity: 1; transform: none; }
   #cta { opacity: 0; pointer-events: none; transition: opacity 1s 1.4s; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
   #stage.awake #cta { opacity: 1; pointer-events: auto; }
-  #cta .btn { border-color: var(--paper); box-shadow: 5px 5px 0 rgba(244,238,223,.9); }
-  #cta .btn.ghost { background: rgba(10,10,12,.7); color: var(--paper); }
+  #cta .btn.ghost { background: rgba(10,10,12,.6); color: #fff !important; backdrop-filter: blur(6px); }
+  .hud, #gate .big, #skip, #mute, #caption b { text-transform: uppercase; font-weight: 500; }
+  #title { font-weight: 700; letter-spacing: .01em; }
   #caption { position: absolute; left: 50%; top: 13vh; transform: translateX(-50%); z-index: 6; max-width: min(900px, 88vw); text-align: center; font-family: "Elite"; font-size: clamp(18px, 2.3vw, 30px); background: rgba(8,8,10,.78); border-left: 6px solid var(--red); padding: 12px 22px; opacity: 0; transition: opacity .4s; }
   #caption.on { opacity: 1; }
   #caption b { font-family: "Bebas"; letter-spacing: .16em; color: #e8685b; font-weight: 400; display: block; font-size: .62em; }

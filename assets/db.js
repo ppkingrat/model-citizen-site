@@ -14,6 +14,14 @@
   var radio = [["Feed the camp", "Bring three fish to the radio.", "+1 trust, 50 stamps"], ["Bandages", "Bring four rags (plain junk).", "+1 trust, 50 stamps"], ["Hurt her", "Clear any heist or down a drone that day, then say so.", "+2 trust, 120 stamps"]];
   var trust = [["3", "Seven's pack", "Two more satchel slots, for good."], ["6", "Runner's lungs", "Six more seconds of running on a breath."], ["10", "A name on the fence", "Your number is scratched on the last fence with the others."]];
 
+  var HEADS = {
+    skills: ["d_40_skills_eleven", "03-A", "Eleven aptitudes. Nothing to spend: do the thing and you get better at it."],
+    items: ["d_25_fence", "03-B", "Everything you can catch, dig up, grow, cook, sew or buy, and what the fence pays for it."],
+    quests: ["d_11e_moss_camp", "03-C", "One quest from each person in the valley. Each ends with something you keep for good."],
+    acts: ["s_15_c7_horse", "03-D", "The valley\u2019s main line, in order, from your first fish to the Old Road."],
+    heists: ["d_22i_gatehouse", "03-E", "Her strongboxes. Once a day each, and they pay more every time."],
+    people: ["e_07_rook", "03-F", "Six people live out here. Each one knows a piece of what is going on."]
+  };
   var tabs = {
     skills: ["Skills", function () {
       var groups = [];
@@ -82,7 +90,10 @@
     if (!tabs[key]) { key = "skills"; }
     tabsEl.innerHTML = Object.keys(tabs).map(function (k) { return '<button type="button" data-k="' + k + '"' + (k === key ? ' class="on"' : "") + ">" + tabs[k][0] + "</button>"; }).join("");
     tabsEl.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { location.hash = b.getAttribute("data-k"); }); });
-    view.innerHTML = tabs[key][1]();
+    var h = HEADS[key];
+    view.innerHTML = '<div class="dbhead"><img src="assets/img/' + h[0] + '.jpg" alt="" data-zoom><div><span class="kicker" style="color:#ff5a4a">File ' + h[1] + "</span><h2>" + tabs[key][0] + "</h2><p>" + h[2] + "</p></div></div>" + tabs[key][1]();
+    view.style.animation = "none"; void view.offsetWidth; view.style.animation = "";
+    if (window.MC_watch) { window.MC_watch(view); }
   }
   window.addEventListener("hashchange", function () { show(location.hash.slice(1)); window.scrollTo({ top: tabsEl.offsetTop - 90, behavior: "smooth" }); });
   show(location.hash.slice(1));
