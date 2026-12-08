@@ -214,3 +214,61 @@ footer .fine p { margin-bottom: .7em; }
 }
 
 .timeline .tl > .tag, .timeline .tl > .when { justify-self: start; margin: 0; }
+
+/* ================= v3: brighter heroes, label-strip headlines, the parade ================= */
+@font-face { font-family: "Anton"; src: url("fonts/Anton-latin.woff2") format("woff2"); font-display: swap; }
+h1, h2, .ph-stats b, .dbhead h2 { font-family: "Anton", var(--display); font-weight: 400; letter-spacing: .015em; }
+h2 { line-height: 1.08; }
+
+.ph-bg { filter: none; inset: -4% -3%; }
+.ph-shade { background:
+  linear-gradient(90deg, rgba(13,14,19,.5) 0%, rgba(13,14,19,.22) 42%, rgba(13,14,19,0) 72%),
+  linear-gradient(180deg, rgba(13,14,19,.42) 0%, rgba(13,14,19,0) 22%, rgba(13,14,19,0) 58%, rgba(13,14,19,.72) 100%); }
+.pagehead::before { opacity: .22; }
+.pagehead > .wrap { padding: 44px 0 30px; }
+.ph-meta { color: #fff; border-bottom-color: rgba(255,255,255,.35); text-shadow: 0 1px 6px rgba(0,0,0,.9); background: rgba(13,14,19,.55); padding: 10px 16px; border-bottom: 0; border-radius: 4px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ph-meta span { color: #e9e4d6; }
+
+/* the headline is a stack of printed labels, like the signs in her halls */
+.pagehead h1, .pagehead.tall h1 { font-size: clamp(38px, 5.6vw, 88px); line-height: 1; text-shadow: none; }
+.pagehead h1 .ln { overflow: visible; padding: 0; margin: 0 0 .12em; }
+.pagehead h1 .ln > i { display: inline-block; background: #f7f2e5; color: var(--ink); padding: .1em .26em .06em; border: 3px solid var(--ink); box-shadow: 7px 7px 0 rgba(13,14,19,.7); transform: rotate(-1.4deg); animation: stamp .55s var(--ease) both; }
+.pagehead h1 .ln:nth-child(2) > i { background: var(--red); color: #fff; transform: rotate(.9deg); margin-left: .35em; animation-delay: .16s; }
+.pagehead h1 .ln:nth-child(3) > i { transform: rotate(-.6deg); animation-delay: .32s; }
+.pagehead h1 .ln span, .pagehead h1 span.hot { color: inherit; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-7deg) scale(1.35); } }
+.pagehead .kicker { display: inline-flex; background: var(--ink); color: #fff; padding: 9px 14px 7px; margin-bottom: 20px; border-radius: 3px; }
+.pagehead .kicker::before { background: var(--hot); width: 22px; }
+.pagehead p { background: rgba(13,14,19,.8); color: #f1ece0; padding: 18px 22px; border-left: 4px solid var(--hot); border-radius: 0 6px 6px 0; margin-top: 26px; max-width: 660px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.pagehead p:has(.btn) { background: none; padding: 0; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.pagehead .btn.ghost { background: #f7f2e5; color: var(--ink) !important; box-shadow: 0 10px 26px -10px rgba(0,0,0,.8); }
+.pagehead .btn.ghost:hover { background: #fff; }
+.ph-stats { background: rgba(13,14,19,.8); display: inline-flex; padding: 14px 6px 12px 22px; border-radius: 6px; margin-top: 22px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.ph-stats div { padding-right: 22px; margin-right: 22px; }
+.ph-stats div:last-child { margin-right: 0; }
+.ticker { background: var(--ink); color: #e9e4d6; }
+@media (max-width: 900px) { .ph-shade { background: linear-gradient(180deg, rgba(13,14,19,.45), rgba(13,14,19,.2) 40%, rgba(13,14,19,.75)); } }
+
+/* citizens out for a walk, with approved pets */
+.parade { position: relative; height: 188px; margin-top: -40px; overflow: hidden; pointer-events: none; }
+.parade::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(180deg, transparent, rgba(13,14,19,.55)); }
+.walker { position: absolute; bottom: 4px; left: 0; will-change: transform; animation: walk var(--d, 40s) linear var(--w, 0s) infinite; }
+.walker.rtl { animation-name: walkback; }
+.walker svg { display: block; overflow: visible; filter: drop-shadow(0 6px 5px rgba(0,0,0,.45)); }
+.walker.rtl svg { transform: scaleX(-1); }
+@keyframes walk { from { transform: translateX(-320px); } to { transform: translateX(calc(100vw + 60px)); } }
+@keyframes walkback { from { transform: translateX(calc(100vw + 60px)); } to { transform: translateX(-320px); } }
+.walker .bob { animation: bob .5s ease-in-out infinite; }
+.walker .pet { animation: bob .34s ease-in-out infinite; }
+.walker .duck { animation: waddle .44s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.walker .la, .walker .lb, .walker .aa, .walker .ab, .walker .pa, .walker .pb, .walker .tail { transform-box: fill-box; transform-origin: 50% 0%; }
+.walker .la { animation: swing .5s ease-in-out infinite alternate; } .walker .lb { animation: swing .5s ease-in-out infinite alternate-reverse; }
+.walker .aa { animation: swing .5s ease-in-out infinite alternate-reverse; }
+.walker .pa { animation: trot .17s ease-in-out infinite alternate; } .walker .pb { animation: trot .17s ease-in-out infinite alternate-reverse; }
+.walker .tail { transform-origin: 50% 100%; animation: wag .22s ease-in-out infinite alternate; }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+@keyframes swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes trot { from { transform: rotate(-30deg); } to { transform: rotate(30deg); } }
+@keyframes wag { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes waddle { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@media (max-width: 640px) { .parade { height: 120px; margin-top: 0; } .walker svg { transform-origin: 0 100%; scale: .62; } }

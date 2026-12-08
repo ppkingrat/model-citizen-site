@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Game — MODEL CITIZEN</title>
 <meta name="description" content="What MODEL CITIZEN is: one loop, two reputations, and a valley She says is not there.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=3">
 <style>
   .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 34px; counter-reset: s; }
   .loop div { background: var(--card); border: 1px solid rgba(22,21,26,.12); border-radius: 8px; padding: 20px 20px 18px; position: relative; box-shadow: var(--shadow); font-size: 15.5px; line-height: 1.55; transition: transform .45s var(--ease), opacity .9s var(--ease); }
@@ -176,10 +176,10 @@
 </section>
 
 <footer id="foot"></footer>
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=3"></script>
 <script>
   if (window.MC_DATA) { document.getElementById("nItems").textContent = MC_DATA.items.length; document.getElementById("nPerks").textContent = MC_DATA.skills.reduce(function (a, s) { return a + s.perks.length; }, 0); }
 </script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>
