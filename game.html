@@ -10,8 +10,8 @@
 <meta property="og:image" content="https://filth.bar/assets/share/game.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MODEL CITIZEN: a screenshot from the game with the page headline">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Game — MODEL CITIZEN"><meta name="twitter:description" content="One loop, two reputations, and a valley She says is not there."><meta name="twitter:image" content="https://filth.bar/assets/share/game.jpg">
 <meta name="theme-color" content="#0d0e13">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=9" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=10" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
   .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 34px; counter-reset: s; }
   .loop div { background: var(--card); border: 1px solid rgba(22,21,26,.12); border-radius: 8px; padding: 20px 20px 18px; position: relative; box-shadow: var(--shadow); font-size: 15.5px; line-height: 1.55; transition: transform .45s var(--ease), opacity .9s var(--ease); }
@@ -177,7 +177,7 @@
   <div class="wrap">
     <div class="grid g2" style="align-items:center">
       <div class="reveal">
-        <span class="kicker">New in 0.9.7</span>
+        <span class="kicker">Building</span>
         <h2>A place of your own</h2>
         <p style="margin-top:16px">Everybody who walks out of the gate is given a lot. Take out the hammer and put up floors, walls, stairs and a roof, a square at a time. Green means it will stand. Red tells you why not.</p>
         <p>It is yours, not the host&rsquo;s. Your place is there when you play alone, it comes with you into a friend&rsquo;s game, and it stays where it is when the host leaves.</p>
@@ -199,6 +199,28 @@
 
 <section>
   <div class="wrap">
+    <div class="grid g2" style="align-items:center">
+      <figure class="reveal"><img class="shot" src="assets/img/u_01_character.jpg" alt="The Person and Effects window: what is in your hand, your shield and what you wear on the left, what you own in the middle, your bag on the right" loading="lazy"><figcaption>Person and Effects. Drag it onto yourself.</figcaption></figure>
+      <div class="reveal">
+        <span class="kicker">New in 0.9.8</span>
+        <h2>Your keys, your screen</h2>
+        <p style="margin-top:16px">Press I and you are looking at yourself: what is in your hand, what you are wearing, and your bag beside it. Drag a weapon onto yourself to carry it. Drag things round the bag to put it in order.</p>
+        <p>Every key in the game can be moved, onto any key or any button on your mouse, and every prompt on screen then shows the key you chose. The keys you need stay along the foot of the screen until you hide them.</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:34px">
+      <figure class="reveal"><img class="shot" src="assets/img/u_03_tray.jpg" alt="The hammer's tray along the foot of the screen: four lettered tabs and a card for every piece with its drawing, its cost and its number key" loading="lazy"><figcaption>The hammer&rsquo;s tray. Press the number on the card.</figcaption></figure>
+      <figure class="reveal"><img class="shot" src="assets/img/u_02_keys.jpg" alt="Form MC-02, Assignment of Keys: every action in the game with the key it is on" loading="lazy"><figcaption>Form MC-02. Click a key, press the one you want.</figcaption></figure>
+    </div>
+    <div class="grid g2" style="margin-top:34px">
+      <figure class="reveal"><img class="shot" src="assets/img/u_04_people.jpg" alt="The Registrar in black with a red sash raising her stamp, a Clerk in a cream coat and green eyeshade, and a Bailiff behind a red shield" loading="lazy"><figcaption>Her people, in uniform. You can tell who is coming.</figcaption></figure>
+      <figure class="reveal"><img class="shot" src="assets/img/u_05_night.jpg" alt="A lot at night with a pool of warm light on the ground round the torch and the fire" loading="lazy"><figcaption>After dark, the fires are what you see by.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <span class="kicker">Built for a crew</span>
     <h2 class="reveal">Alone, with three friends, or with ten</h2>
     <div class="who">
@@ -213,7 +235,7 @@
 <section class="dark">
   <div class="wrap">
     <span class="kicker">What is in it today</span>
-    <h2 class="reveal">Version 0.9.7</h2>
+    <h2 class="reveal">Version 0.9.8</h2>
     <div class="grid g3" style="margin-top:30px">
       <div class="reveal"><div class="num" id="nItems">141</div><p>items to catch, dig up, grow, cook and sew</p></div>
       <div class="reveal"><div class="num" data-count="11">0</div><p>skills, each to level 117, all levelled by doing</p></div>
@@ -227,10 +249,10 @@
 </section>
 
 <footer id="foot"></footer>
-<script src="assets/data.js?v=9"></script>
+<script src="assets/data.js?v=10"></script>
 <script>
   if (window.MC_DATA) { document.getElementById("nItems").textContent = MC_DATA.items.length; document.getElementById("nPerks").textContent = MC_DATA.skills.reduce(function (a, s) { return a + s.perks.length; }, 0); }
 </script>
-<script src="assets/site.js?v=9"></script>
+<script src="assets/site.js?v=10"></script>
 </body>
 </html>

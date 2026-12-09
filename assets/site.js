@@ -11,12 +11,12 @@
     "world.html": { file: "02", name: "The World", bg: "d_11k_high_view", stats: [["10", "Places outside"], ["6", "People out there"], ["1", "Wall"]] },
     "database.html": { file: "03", name: "The Database", bg: "s_09_c2_court", stats: D ? [[D.skills.length, "Skills"], [D.skills.reduce(function (n, s) { return n + s.perks.length; }, 0), "Perks"], [D.items.length, "Items"], [D.quests.length, "Quests"], [D.acts.length, "Act steps"]] : [] },
     "guide.html": { file: "04", name: "How to Play", bg: "run_r1_a", stats: [["5", "Shifts"], ["3", "Heat stars"], ["3", "Currencies"]] },
-    "roadmap.html": { file: "05", name: "Roadmap", bg: "e_14_wide_east", stats: [["3", "Updates shipped"], ["0.9.7", "Current build"], ["2029", "One world"]] },
+    "roadmap.html": { file: "05", name: "Roadmap", bg: "e_14_wide_east", stats: [["4", "Updates shipped"], ["0.9.8", "Current build"], ["2029", "One world"]] },
     "legal.html": { file: "06", name: "Legal", bg: "s_03_c1_line" },
     "404.html": { file: "404", name: "Not on the map", bg: "s_03_c4_night" }
   };
   var STRIP = ["03_Wide", "d_11k_high_view", "cafe_6_raygun", "e_01_into_the_orchard", "d_22b_wardens", "court_2_citizens", "e_13_mast", "ct_2_beam", "d_23_cave_mouth", "fun_r1_s0_3_seated", "e_16_tunnel_mouth", "s_15_c7_horse", "photo_10_group_big", "d_41_cooking_fire", "e_07_rook", "lo_r1_2_carrying", "d_22r_wreck", "hub_05_facade"];
-  var TICK = ["Orderly Civic Solutions", "Smile. Clock in. It is all recorded", "There is nothing further out", "Thank you for your cooperation", "Associates are reminded to smile at the cameras", "The exits are for staff only", "Version 0.9.7"];
+  var TICK = ["Orderly Civic Solutions", "Smile. Clock in. It is all recorded", "There is nothing further out", "Thank you for your cooperation", "Associates are reminded to smile at the cameras", "The exits are for staff only", "Version 0.9.8"];
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (html != null) { e.innerHTML = html; } return e; }
 
