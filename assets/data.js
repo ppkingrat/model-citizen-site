@@ -2572,5 +2572,205 @@ window.MC_DATA = {
    "damage": 36,
    "stamps": 1200
   }
+ ],
+ "build": [
+  {
+   "name": "Floor",
+   "tab": "What it is built of",
+   "health": 120,
+   "mat": "1 x Chair Leg",
+   "stamps": 8,
+   "tiers": true,
+   "desc": "A square of floor. Upstairs it needs a wall under it, or a floor beside it."
+  },
+  {
+   "name": "Wall",
+   "tab": "What it is built of",
+   "health": 160,
+   "mat": "1 x Chair Leg",
+   "stamps": 8,
+   "tiers": true,
+   "desc": "Keeps them out. Stack another on top."
+  },
+  {
+   "name": "Door",
+   "tab": "What it is built of",
+   "health": 130,
+   "mat": "2 x Chair Leg",
+   "stamps": 14,
+   "tiers": true,
+   "desc": "E opens it. Her people have to break it."
+  },
+  {
+   "name": "Window",
+   "tab": "What it is built of",
+   "health": 130,
+   "mat": "1 x Chair Leg",
+   "stamps": 8,
+   "tiers": true,
+   "desc": "A wall you can see out of, and shoot out of."
+  },
+  {
+   "name": "Low Wall",
+   "tab": "What it is built of",
+   "health": 90,
+   "mat": "2 x Bent Nail",
+   "stamps": 4,
+   "tiers": true,
+   "desc": "Waist high. Stops them walking in; you can see over it."
+  },
+  {
+   "name": "Stairs",
+   "tab": "What it is built of",
+   "health": 110,
+   "mat": "2 x Chair Leg",
+   "stamps": 14,
+   "tiers": true,
+   "desc": "Up one storey. R turns it."
+  },
+  {
+   "name": "Roof",
+   "tab": "What it is built of",
+   "health": 100,
+   "mat": "2 x Cracked Tile",
+   "stamps": 6,
+   "tiers": true,
+   "desc": "A sloped square of roof. R turns it."
+  },
+  {
+   "name": "Chest",
+   "tab": "What you live with",
+   "health": 200,
+   "mat": "2 x Chair Leg",
+   "stamps": 20,
+   "tiers": false,
+   "desc": "Your stash, at home. What is in it never falls out of your pockets."
+  },
+  {
+   "name": "Bed",
+   "tab": "What you live with",
+   "health": 120,
+   "mat": "2 x Lost Glove",
+   "stamps": 20,
+   "tiers": false,
+   "desc": "Subdued? You get up here, not where you fell."
+  },
+  {
+   "name": "Workbench",
+   "tab": "What you live with",
+   "health": 200,
+   "mat": "2 x Copper Pipe",
+   "stamps": 30,
+   "tiers": false,
+   "desc": "THE BENCH, at home: build what you hit with."
+  },
+  {
+   "name": "Cookfire",
+   "tab": "What you live with",
+   "health": 80,
+   "mat": "3 x Cracked Tile",
+   "stamps": 8,
+   "tiers": false,
+   "desc": "Stand by it and you mend twice as fast."
+  },
+  {
+   "name": "Torch",
+   "tab": "What you live with",
+   "health": 40,
+   "mat": "1 x Chair Leg",
+   "stamps": 6,
+   "tiers": false,
+   "desc": "A light. Nothing more."
+  },
+  {
+   "name": "Barricade",
+   "tab": "What is set for them",
+   "health": 260,
+   "mat": "4 x Bent Nail",
+   "stamps": 10,
+   "tiers": false,
+   "desc": "Stakes. Whoever hits it is hurt by it."
+  },
+  {
+   "name": "Tripwire Bell",
+   "tab": "What is set for them",
+   "health": 30,
+   "mat": "2 x Scrap Wire",
+   "stamps": 10,
+   "tiers": false,
+   "desc": "Rings when one of hers walks through it, and shows you where."
+  },
+  {
+   "name": "Bucket of Nails",
+   "tab": "What is set for them",
+   "health": 60,
+   "mat": "6 x Bent Nail",
+   "stamps": 12,
+   "tiers": false,
+   "desc": "Tipped out on the floor. Hurts each of them once. Mend it to set it again."
+  },
+  {
+   "name": "Spring Lid",
+   "tab": "What is set for them",
+   "health": 80,
+   "mat": "3 x Tin Can",
+   "stamps": 16,
+   "tiers": false,
+   "desc": "A bin lid on a spring. Throws the first one that steps on it. Winds itself."
+  },
+  {
+   "name": "Watch Lamp",
+   "tab": "What is set for them",
+   "health": 80,
+   "mat": "1 x Light Fitting",
+   "stamps": 24,
+   "tiers": false,
+   "desc": "While it stands, you see her people through walls near home."
+  },
+  {
+   "name": "Searchlight",
+   "tab": "What is set for them",
+   "health": 120,
+   "mat": "1 x Searchlight Bulb",
+   "stamps": 150,
+   "tiers": false,
+   "desc": "Hers, pointed the other way. Blinds the nearest one every few seconds."
+  },
+  {
+   "name": "Alarm Bell",
+   "tab": "What is set for them",
+   "health": 80,
+   "mat": "1 x Guard's Whistle",
+   "stamps": 40,
+   "tiers": false,
+   "desc": "E rings it: everybody in the valley is shown the way to your door."
+  },
+  {
+   "name": "Flag",
+   "tab": "What is for show",
+   "health": 60,
+   "mat": "2 x Torn Poster",
+   "stamps": 10,
+   "tiers": false,
+   "desc": "In your colour. They can see it from the gate."
+  },
+  {
+   "name": "Name Board",
+   "tab": "What is for show",
+   "health": 60,
+   "mat": "1 x Chair Leg",
+   "stamps": 8,
+   "tiers": false,
+   "desc": "Says whose this is."
+  },
+  {
+   "name": "Trophy Board",
+   "tab": "What is for show",
+   "health": 100,
+   "mat": "1 x Brass Nameplate",
+   "stamps": 120,
+   "tiers": false,
+   "desc": "What you have taken off her people, nailed up where they can see it."
+  }
  ]
 };

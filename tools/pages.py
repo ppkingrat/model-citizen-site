@@ -6,7 +6,7 @@ HEAD = '''<!DOCTYPE html>
 <title>%s — MODEL CITIZEN</title>
 <meta name="description" content="%s">
 %s
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 %s
 </head>
 <body>
@@ -14,14 +14,14 @@ HEAD = '''<!DOCTYPE html>
 '''
 FOOT = '''
 <footer id="foot"></footer>
-%s<script src="assets/site.js?v=8"></script>
+%s<script src="assets/site.js?v=9"></script>
 </body>
 </html>
 '''
 
 
 CARDS = ['database', 'game', 'guide', 'index', 'roadmap', 'world']
-ICONS = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=8" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'
+ICONS = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg?v=9" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'
 def social(name, title, desc):
     key = name[:-5]; img = key if key in CARDS else 'index'
     url = 'https://filth.bar/' + name
@@ -100,7 +100,7 @@ page('world.html', 'The World', 'The District, the valley She says is not there,
   <div class="grid g3" id="people" style="margin-top:30px"></div>
   <div class="card red reveal" style="margin-top:34px"><h3>And Her</h3><p style="margin-top:8px">The Operator. A girl&rsquo;s face on every screen, a red bow, a headset. She is unfailingly polite. She runs the gate, the cameras, the lamps, the riders and the duck. Nobody has seen her anywhere except on a screen.</p></div>
 </div></section>
-''', scripts='''<script src="assets/data.js?v=8"></script>
+''', scripts='''<script src="assets/data.js?v=9"></script>
 <script>
   var notes = ["Has mown this valley for thirty years. Knows the approved map is wrong.", "Fishes off the pier and hums a tune she cannot place.", "Lives in the Long Grass. Knows about the numbers on the wire.", "Keeps bees in the Orchard, and listens to the night channel.", "Stationmaster of a halt where no train is supposed to stop.", "Rows the reservoir over what used to be Lowtown."];
   document.getElementById("people").innerHTML = MC_DATA.npcs.map(function (n, i) { return '<div class="card"><h3>' + n.name + '</h3><span class="tag">' + n.job + '</span><p style="margin-top:8px">' + notes[i] + '</p><p class="mute" style="margin:0">' + n.where + "</p></div>"; }).join("");
@@ -118,9 +118,10 @@ road = ''.join([
     tl('done', '2026 &middot; shipped', 'The District', 'The party game it started as.', ['Five shifts for 1 to 9 players: the Lineup, Clock-In, Curfew Patrol, Mandatory Fun, Lights Out', 'Your flat, the Catalogue, furniture and wardrobe', 'Steam friends and invites, voice chat'], ('green', 'Done'), '03_Wide'),
     tl('done', '2026 &middot; shipped', 'The Valley and the Story', 'The gate opens.', ['The valley: lake, river, pond, bridge, orchard, railway, reservoir', 'Eleven skills to level 117, 141 items, six people with jobs and quests', 'Story Mode: eight voiced chapters', 'Horses, the Watchdog, the Underbank and the drain'], ('green', 'Done'), 'd_11k_high_view'),
     tl('done', 'December 2026 &middot; version 0.9.5', 'After the Bell', 'The game gets teeth.', ['Night, heat stars, mounted wardens, the impound crate, breath', 'Three heists: the Kennel, the Gatehouse, the Depot', 'The Acts: a five-act main line through the valley', 'The tunnel, Seven&rsquo;s Camp, the radio and Trust', 'The Old Road: wrecks, drones, and the first combat', 'A proper map, a minimap, and a HUD you can read'], ('green', 'Done'), 'd_22b_wardens'),
-    tl('now', 'December 2026 &middot; version 0.9.6', 'Unapproved Conduct', 'You may object. This is the build that exists today.', ['Health and breath, rolls, slides and climbing', 'Sixteen weapons, shields and armor, built at the bench from salvage', 'A run of three blows with a big finish, clean dodges and a perfect block', 'Her people in the valley: Collectors, Clerks, Bailiffs, and the Registrar', 'Friend against friend, if the host allows it: dropped bags and WANTED bounties', 'Alarm waves, senior enemies and a file that remembers how many you put down', 'What comes off her people sells to the fence'], ('red', 'You are here'), 'c_01_fight'),
+    tl('done', 'December 2026 &middot; version 0.9.6', 'Unapproved Conduct', 'You may object.', ['Health and breath, rolls, slides and climbing', 'Sixteen weapons, shields and armor, built at the bench from salvage', 'A run of three blows with a big finish, clean dodges and a perfect block', 'Her people in the valley: Collectors, Clerks, Bailiffs, and the Registrar', 'Friend against friend, if the host allows it: dropped bags and WANTED bounties', 'Alarm waves, senior enemies and a file that remembers how many you put down', 'What comes off her people sells to the fence'], ('green', 'Done'), 'c_01_fight'),
+    tl('now', 'December 2026 &middot; version 0.9.7', 'A Place of Your Own', 'A lot outside the gate, and a hammer. This is the build that exists today.', ['A lot for every citizen, kept in your own save: solo, in a friend&rsquo;s game, and across a change of host', 'Twenty-two pieces: floors, walls, doors, windows, stairs, roofs, in scrap wood, sheet metal or concrete', 'Support that matters: take the wall away and the floor above comes down', 'A chest, a bed to get up in, a workbench and a cookfire at home', 'Raids on your chest, and seven things to stop them with'], ('red', 'You are here'), 'b_03_fort'),
     tl('', 'Early 2027 &middot; planned', 'Version 1.0: The Marshal', 'The valley, finished. The target for a first public release.', ['The Warden Marshal as a real enemy with tells and a counter', 'Heist four: the Relay. Take her voice off the air', 'Crew rescue: free a friend before they are led away', 'More ways out: tripwire, lamp-cutter, decoy whistle', 'Foot patrols, night parcels, and a fuller middle of the map', 'One panel style across the whole HUD'], ('line', 'Planned'), 's_10_c6_riders'),
-    tl('', 'Mid 2027 &middot; planned', 'Camp and Craft', 'A home that is yours, not hers.', ['Build Seven&rsquo;s camp: cookfire, workbench, stable, forge, shared chest', 'Three tiers of crafting and five gear slots', 'Food that matters: eight meals with different effects', 'The Quarry and the Fence Line: ore, and the Tower in the distance', 'Weather, and drones that hunt by day'], ('line', 'Planned'), 'd_41_cooking_fire'),
+    tl('', 'Mid 2027 &middot; planned', 'Camp and Craft', 'More to do with the place you built.', ['Build Seven&rsquo;s camp: a stable, a forge, a shared chest', 'Three tiers of crafting and five gear slots', 'Food that matters: eight meals with different effects', 'The Quarry and the Fence Line: ore, and the Tower in the distance', 'Weather, and drones that hunt by day'], ('line', 'Planned'), 'd_41_cooking_fire'),
     tl('', 'Late 2027 &middot; planned', 'Crews', 'Ten of you, properly.', ['Crews with a shared camp, chest and trust', 'Heists that scale with the number of hands', 'Deputy Night: some of you ride as wardens for rating, the rest run', 'Wanted posters, bounties and a crew ledger', 'Dedicated servers you can leave running'], ('line', 'Planned'), 'court_2_citizens'),
     tl('', '2028 &middot; planned', 'The Districts', 'The wall turns out to be one of many.', ['A second district with its own Operator, rules and shifts', 'New country between them: marsh, coast, the ash fields', 'Boats, wagons and seasons', 'Player housing outside the wall', 'Trade between districts, and smuggling routes to run it'], ('line', 'Planned'), 'e_14_wide_east'),
     tl('', 'Late 2028 &middot; planned', 'Loyalists and Outsiders', 'Pick a side. Or sell to both.', ['Two full progression paths: rise in the Ministry, or rise against it', 'Raids on her infrastructure: masts, depots, relay stations', 'Territory: what a crew holds, a crew keeps supplied', 'A living economy with player-run stalls'], ('line', 'Planned'), 'e_13_mast'),
@@ -145,12 +146,12 @@ page('roadmap.html', 'Roadmap to 2029', 'Where MODEL CITIZEN is going, from a pa
 
 # ------------------------------------------------------------------ DATABASE
 page('database.html', 'Database', 'Every skill, perk, item, quest, act, heist and person in MODEL CITIZEN, generated from the game itself.', '''
-<div class="pagehead"><div class="wrap"><span class="kicker">The database</span><h1>Everything She<br>has on file.</h1><p>Every skill, perk, item, quest and person in the game. These pages are generated from the game&rsquo;s own data, so they match the current build: version 0.9.6.</p></div></div>
+<div class="pagehead"><div class="wrap"><span class="kicker">The database</span><h1>Everything She<br>has on file.</h1><p>Every skill, perk, item, quest and person in the game. These pages are generated from the game&rsquo;s own data, so they match the current build: version 0.9.7.</p></div></div>
 <section><div class="wrap">
   <div class="tabs" id="tabs"></div>
   <div id="view"></div>
 </div></section>
-''', scripts='<script src="assets/data.js?v=8"></script>\n<script src="assets/db.js?v=8"></script>\n')
+''', scripts='<script src="assets/data.js?v=9"></script>\n<script src="assets/db.js?v=9"></script>\n')
 
 # ------------------------------------------------------------------ GUIDE
 page('guide.html', 'How to Play', 'How MODEL CITIZEN works: the day, the night, heat, heists and the keys.', '''
@@ -208,7 +209,7 @@ page('guide.html', 'How to Play', 'How MODEL CITIZEN works: the day, the night, 
 </div></section>
 
 <section class="alt"><div class="wrap">
-  <span class="kicker">New in 0.9.6</span><h2 class="reveal">Fighting</h2>
+  <span class="kicker">Since 0.9.6</span><h2 class="reveal">Fighting</h2>
   <p class="reveal" style="margin-top:14px">Out in the valley only. Inside her walls nobody can touch anybody.</p>
   <div class="grid g3" style="margin-top:28px">
     <div class="reveal"><h3>Draw (R)</h3><p style="margin-top:8px">R takes out what you hit with. R again for what shoots, once more to put it away. Click to swing or loose.</p></div>
@@ -221,6 +222,19 @@ page('guide.html', 'How to Play', 'How MODEL CITIZEN works: the day, the night, 
 </div></section>
 
 <section><div class="wrap">
+  <span class="kicker">New in 0.9.7</span><h2 class="reveal">Building</h2>
+  <p class="reveal" style="margin-top:14px">Out in the valley you are given a lot. What you build on it is in your own save: it is there alone, in a friend&rsquo;s game, and after the host changes.</p>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="reveal"><h3>The hammer (B)</h3><p style="margin-top:8px">B on your lot takes it out. B anywhere else points you home. 1 2 3 4 pick Build, Home, Defend and Show. The wheel picks the piece.</p></div>
+    <div class="reveal"><h3>Putting it up</h3><p style="margin-top:8px">Click to place; hold to keep laying. R turns it, V raises it a storey. Point at a wall and the next one goes on top.</p></div>
+    <div class="reveal"><h3>Green, amber, red</h3><p style="margin-top:8px">Green is sound. Amber is as far as it will reach. Red tells you why not. An upstairs floor needs a wall under it or a floor beside it.</p></div>
+    <div class="reveal"><h3>Taking it down</h3><p style="margin-top:8px">Right click, and you get everything back. F mends a piece for nothing, or makes it of sheet metal, then concrete.</p></div>
+    <div class="reveal"><h3>Home</h3><p style="margin-top:8px">A chest for what you do not want to lose. A bed: subdued, you get up there. A workbench. A cookfire to mend by.</p></div>
+    <div class="reveal"><h3>Raids</h3><p style="margin-top:8px">A dozen pieces up and you at home, and she sends some. Half a minute of warning. They go for the chest: put down the one carrying your things and they drop.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
   <span class="kicker">Keys</span><h2 class="reveal">Controls</h2>
   <div class="tablewrap reveal" style="margin-top:26px"><table>
     <tr><th>Key</th><th>Does</th><th>Key</th><th>Does</th></tr>

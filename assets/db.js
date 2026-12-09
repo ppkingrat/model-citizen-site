@@ -22,7 +22,8 @@
     heists: ["d_22i_gatehouse", "03-E", "Her strongboxes. Once a day each, and they pay more every time."],
     people: ["e_07_rook", "03-F", "Six people live out here. Each one knows a piece of what is going on."],
     arms: ["c_01_fight", "03-G", "Everything you can hit with, hide behind or wear. Built at the bench in the Underbank, or taken off her people."],
-    foes: ["c_02_alarm", "03-H", "Her people, posted out in the valley. What they do, and what they are worth."]
+    foes: ["c_02_alarm", "03-H", "Her people, posted out in the valley. What they do, and what they are worth."],
+    build: ["b_03_fort", "03-I", "Everything the hammer can put up on your lot, what it costs and how much of a beating it takes."]
   };
   var tabs = {
     skills: ["Skills", function () {
@@ -77,6 +78,15 @@
       return '<p class="lead">Four kinds, out in the far valley. Gold marks over their heads can be blocked. Red ones cannot: roll.</p><div class="tablewrap"><table><tr><th>Name</th><th class="num">Health</th><th class="num">A hit</th><th class="num">Stamps</th><th>What it does</th><th>What comes off it</th></tr>' + D.foes.map(function (f) {
         return "<tr><td><b>" + esc(f.name) + '</b></td><td class="num">' + f.health + '</td><td class="num">' + f.damage + '</td><td class="num">' + f.stamps + "</td><td>" + (does[f.name] || "") + "</td><td>" + (drops[f.name] || "") + "</td></tr>";
       }).join("") + '</table></div><div class="grid g2" style="margin-top:30px"><div class="card"><h3>Senior ones</h3><p style="margin-top:8px">Gold name, twice the health, hits harder and does not flinch. Pays double and always drops something.</p></div><div class="card"><h3>The alarm</h3><p style="margin-top:8px">Put three down without a pause and more are sent. Five waves, each worse and worth more. Clear the fifth and everybody near you is paid. Walk away for half a minute and it stands down.</p></div><div class="card"><h3>Openings</h3><p style="margin-top:8px">One that has just swung, or is reeling, is OPEN: it takes nearly half as much again. A shield raised at the last instant turns the blow and leaves it standing there.</p></div><div class="card"><h3>What it is all worth</h3><p style="margin-top:8px">Each one down straight after the last pays a fifth more, up to double. What comes off them is not approved: the fence under the pipe buys it.</p></div></div>';
+    }],
+    build: ["Building", function () {
+      var tabsIn = [];
+      D.build.forEach(function (b) { if (tabsIn.indexOf(b.tab) < 0) { tabsIn.push(b.tab); } });
+      return '<p class="lead">' + D.build.length + ' pieces. Each costs salvage, or stamps if you have not got it, and you get all of it back when you take the piece down.</p>' + tabsIn.map(function (t) {
+        return '<h3 style="margin:34px 0 14px">' + esc(t) + '</h3><div class="tablewrap"><table><tr><th>Piece</th><th class="num">Health</th><th>Built from</th><th class="num">Or stamps</th><th>What it does</th></tr>' + D.build.filter(function (b) { return b.tab === t; }).map(function (b) {
+          return "<tr><td><b>" + esc(b.name) + '</b></td><td class="num">' + b.health + "</td><td>" + esc(b.mat) + '</td><td class="num">' + b.stamps + "</td><td>" + esc(b.desc) + "</td></tr>";
+        }).join("") + "</table></div>";
+      }).join("") + '<div class="grid g2" style="margin-top:30px"><div class="card"><h3>Three materials</h3><p style="margin-top:8px">Floors, walls, doors, windows, stairs and roofs go up in scrap wood. F makes one of sheet metal (two and a half times the health), then concrete (six times).</p></div><div class="card"><h3>What holds it up</h3><p style="margin-top:8px">A wall stands on the ground, a floor or another wall. An upstairs floor needs a wall under it, or reaches two squares out from one that has. Take the support away and what hangs comes down.</p></div><div class="card"><h3>Raids</h3><p style="margin-top:8px">A dozen pieces up and you at home, and she sends three to seven of hers, with half a minute of warning. They break what is in the way and go for the chest. Put down the one carrying your things and they are on the ground.</p></div><div class="card"><h3>Whose it is</h3><p style="margin-top:8px">Your place is in your own save. It is there when you play alone, it comes with you into a friend\u2019s game, and it stays put when the host changes.</p></div></div>';
     }],
     people: ["People", function () {
       return '<p class="lead">Six people live in the valley. Each has a chain of jobs, a daily job once the chain is done, and one quest.</p><div class="tablewrap"><table><tr><th>Name</th><th>What they do</th><th>Where to find them</th><th>Their quest</th></tr>' + D.npcs.map(function (n) {

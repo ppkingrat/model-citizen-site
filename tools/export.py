@@ -52,6 +52,12 @@ foes = []
 for m in re.finditer(r'\{ ' + T + r', (\d+), (\d+), ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, (\d+), ([\d.]+)f \}', combat_h):
     g = m.groups()
     foes.append({'name': un(g[0]).title(), 'health': int(g[1]), 'damage': int(g[2]), 'stamps': int(g[9])})
-data = {'skills': skills, 'items': items, 'npcs': npcs, 'quests': quests, 'acts': acts, 'actNames': act_names, 'arms': arms, 'foes': foes}
+base_h = rd('LineupBase.h')
+tab_names = {'Build': 'What it is built of', 'Home': 'What you live with', 'Defend': 'What is set for them', 'Show': 'What is for show'}
+build = []
+for m in re.finditer(r'\{ (\w+), ' + T + r', (\w+), Tab(\w+), (\d+), (\d+), (\d+), (\d+), (true|false), ' + T + r' \}', base_h):
+    g = m.groups()
+    build.append({'name': un(g[1]), 'tab': tab_names[g[3]], 'health': int(g[4]), 'mat': '%d x %s' % (int(g[6]), item_name.get(int(g[5]), '?')), 'stamps': int(g[7]), 'tiers': g[8] == 'true', 'desc': un(g[9])})
+data = {'skills': skills, 'items': items, 'npcs': npcs, 'quests': quests, 'acts': acts, 'actNames': act_names, 'arms': arms, 'foes': foes, 'build': build}
 open(OUT, 'w', encoding='utf-8').write('window.MC_DATA = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
 print({k: len(v) for k, v in data.items()}, 'perks', sum(len(s['perks']) for s in skills))
