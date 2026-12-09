@@ -118,6 +118,7 @@ road = ''.join([
     tl('done', '2026 &middot; shipped', 'The District', 'The party game it started as.', ['Five shifts for 1 to 9 players: the Lineup, Clock-In, Curfew Patrol, Mandatory Fun, Lights Out', 'Your flat, the Catalogue, furniture and wardrobe', 'Steam friends and invites, voice chat'], ('green', 'Done'), '03_Wide'),
     tl('done', '2026 &middot; shipped', 'The Valley and the Story', 'The gate opens.', ['The valley: lake, river, pond, bridge, orchard, railway, reservoir', 'Eleven skills to level 117, 141 items, six people with jobs and quests', 'Story Mode: eight voiced chapters', 'Horses, the Watchdog, the Underbank and the drain'], ('green', 'Done'), 'd_11k_high_view'),
     tl('now', 'December 2026 &middot; version 0.9.5', 'After the Bell', 'The game gets teeth. This is the build that exists today.', ['Night, heat stars, mounted wardens, the impound crate, breath', 'Three heists: the Kennel, the Gatehouse, the Depot', 'The Acts: a five-act main line through the valley', 'The tunnel, Seven&rsquo;s Camp, the radio and Trust', 'The Old Road: wrecks, drones, and the first combat', 'A proper map, a minimap, and a HUD you can read'], ('red', 'You are here'), 'd_22b_wardens'),
+    tl('', 'Next build &middot; in testing', 'Unapproved Conduct', 'You may object. This is built and being tested; it is not in 0.9.5.', ['Health and breath, rolls, slides and climbing', 'Sixteen weapons, shields and armor, built at the bench from salvage', 'A run of three blows with a big finish, clean dodges and a perfect block', 'Her people in the valley: Collectors, Clerks, Bailiffs, and the Registrar', 'Friend against friend, if the host allows it: dropped bags and WANTED bounties', 'What comes off her people sells to the fence'], ('line', 'In testing'), 'c_01_fight'),
     tl('', 'Early 2027 &middot; planned', 'Version 1.0: The Marshal', 'The valley, finished. The target for a first public release.', ['The Warden Marshal as a real enemy with tells and a counter', 'Heist four: the Relay. Take her voice off the air', 'Crew rescue: free a friend before they are led away', 'More ways out: tripwire, lamp-cutter, decoy whistle', 'Foot patrols, night parcels, and a fuller middle of the map', 'One panel style across the whole HUD'], ('line', 'Planned'), 's_10_c6_riders'),
     tl('', 'Mid 2027 &middot; planned', 'Camp and Craft', 'A home that is yours, not hers.', ['Build Seven&rsquo;s camp: cookfire, workbench, stable, forge, shared chest', 'Three tiers of crafting and five gear slots', 'Food that matters: eight meals with different effects', 'The Quarry and the Fence Line: ore, and the Tower in the distance', 'Weather, and drones that hunt by day'], ('line', 'Planned'), 'd_41_cooking_fire'),
     tl('', 'Late 2027 &middot; planned', 'Crews', 'Ten of you, properly.', ['Crews with a shared camp, chest and trust', 'Heists that scale with the number of hands', 'Deputy Night: some of you ride as wardens for rating, the rest run', 'Wanted posters, bounties and a crew ledger', 'Dedicated servers you can leave running'], ('line', 'Planned'), 'court_2_citizens'),
@@ -206,6 +207,19 @@ page('guide.html', 'How to Play', 'How MODEL CITIZEN works: the day, the night, 
   </div>
 </div></section>
 
+<section class="alt"><div class="wrap">
+  <span class="kicker">In testing &middot; next build</span><h2 class="reveal">Fighting</h2>
+  <p class="reveal" style="margin-top:14px">Out in the valley only. Inside her walls nobody can touch anybody.</p>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="reveal"><h3>Draw (R)</h3><p style="margin-top:8px">R takes out what you hit with. R again for what shoots, once more to put it away. Click to swing or loose.</p></div>
+    <div class="reveal"><h3>Three in a row</h3><p style="margin-top:8px">Keep clicking. The third blow is slow, hits nearly twice as hard and knocks them back. The pips above your health show where you are.</p></div>
+    <div class="reveal"><h3>Roll (CTRL)</h3><p style="margin-top:8px">Costs breath. Roll as the blow comes down and it goes past you: CLEAN, and you get breath back.</p></div>
+    <div class="reveal"><h3>Shield (right click)</h3><p style="margin-top:8px">Stops more than half of what it is pointed at. Raise it at the last instant and the blow is TURNED: no damage, and they are left open.</p></div>
+    <div class="reveal"><h3>On the floor</h3><p style="margin-top:8px">No health and you are SUBDUED for five seconds. Three things from your bag drop where you fell. Go back for them.</p></div>
+    <div class="reveal"><h3>The bench</h3><p style="margin-top:8px">The back of the Underbank. Weapons, shields and armor are built from salvage and stamps. What you take off her people sells to the fence.</p></div>
+  </div>
+</div></section>
+
 <section><div class="wrap">
   <span class="kicker">Keys</span><h2 class="reveal">Controls</h2>
   <div class="tablewrap reveal" style="margin-top:26px"><table>
@@ -216,6 +230,7 @@ page('guide.html', 'How to Play', 'How MODEL CITIZEN works: the day, the night, 
     <tr><td><b>G</b></td><td>Throw a fish (the dog, or a horse)</td><td><b>Z</b></td><td>Smoke pot, out of two rags</td></tr>
     <tr><td><b>F</b></td><td>Throw a stone (the Old Road)</td><td><b>X</b></td><td>Auto-run</td></tr>
     <tr><td><b>Mouse</b></td><td>Hold to cast when at the water</td><td><b>V</b></td><td>Push to talk</td></tr>
+    <tr><td><b>CTRL</b></td><td>Roll, hop back or slide (next build)</td><td><b>R</b></td><td>Draw a weapon, or put it away (next build)</td></tr>
     <tr><td><b>Q</b></td><td>Smile</td><td><b>ESC</b></td><td>Menu and settings</td></tr>
   </table></div>
   <p class="mute" style="margin-top:16px">Playing with friends needs Steam running, and everybody on the same version.</p>

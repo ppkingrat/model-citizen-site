@@ -1496,6 +1496,46 @@ window.MC_DATA = {
    "desc": "Somebody smiled too hard."
   },
   {
+   "id": 410,
+   "name": "Collector's Armband",
+   "cat": "Street Finds",
+   "rarity": "Uncommon",
+   "level": 250,
+   "value": 40,
+   "xp": 0,
+   "desc": "COLLECTIONS. Elasticated. It still has the shape of an arm."
+  },
+  {
+   "id": 411,
+   "name": "Clerk's Hole Punch",
+   "cat": "Street Finds",
+   "rarity": "Rare",
+   "level": 250,
+   "value": 75,
+   "xp": 0,
+   "desc": "Heavy, chromed, and it has been thrown at people."
+  },
+  {
+   "id": 412,
+   "name": "Bailiff's Epaulette",
+   "cat": "Street Finds",
+   "rarity": "Rare",
+   "level": 250,
+   "value": 190,
+   "xp": 0,
+   "desc": "Three paper bars. Somebody outranked you until a moment ago."
+  },
+  {
+   "id": 413,
+   "name": "The Registrar's Ink Pad",
+   "cat": "Street Finds",
+   "rarity": "Epic",
+   "level": 250,
+   "value": 950,
+   "xp": 0,
+   "desc": "Red, the size of a tea tray, and still wet. Nothing is DENIED without it."
+  },
+  {
    "id": 500,
    "name": "Bread Paste",
    "cat": "Bait",
