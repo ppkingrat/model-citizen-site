@@ -20,7 +20,9 @@
     quests: ["d_11e_moss_camp", "03-C", "One quest from each person in the valley. Each ends with something you keep for good."],
     acts: ["s_15_c7_horse", "03-D", "The valley\u2019s main line, in order, from your first fish to the Old Road."],
     heists: ["d_22i_gatehouse", "03-E", "Her strongboxes. Once a day each, and they pay more every time."],
-    people: ["e_07_rook", "03-F", "Six people live out here. Each one knows a piece of what is going on."]
+    people: ["e_07_rook", "03-F", "Six people live out here. Each one knows a piece of what is going on."],
+    arms: ["c_01_fight", "03-G", "Everything you can hit with, hide behind or wear. Built at the bench in the Underbank, or taken off her people."],
+    foes: ["c_02_alarm", "03-H", "Her people, posted out in the valley. What they do, and what they are worth."]
   };
   var tabs = {
     skills: ["Skills", function () {
@@ -56,6 +58,25 @@
       return '<p class="lead">Her strongboxes. Once a day each, marked on your map, and they pay more every time you clear them.</p><div class="grid g2">' + heists.map(function (h) {
         return '<div class="card red"><h3>' + h.name + '</h3><span class="tag ' + (h.when === "Planned" ? "line" : h.when.indexOf("Night") === 0 ? "red" : "green") + '">' + h.when + '</span><p style="margin-top:10px"><b>Where:</b> ' + h.where + "</p><p><b>How:</b> " + h.how + "</p><p><b>Risk:</b> " + h.risk + "</p><p><b>Pays:</b> " + h.pay + '</p><p style="margin:0"><b>First clear:</b> ' + h.first + "</p></div>";
       }).join("") + '</div><h3 style="margin:44px 0 14px">Seven\'s radio</h3><p>At the camp through the tunnel. Three jobs a day.</p><div class="tablewrap"><table><tr><th>Job</th><th>What to do</th><th>Pays</th></tr>' + radio.map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") + '</table></div><h3 style="margin:34px 0 14px">What trust buys</h3><div class="tablewrap"><table><tr><th class="num" style="width:90px">Trust</th><th>Reward</th><th>What it does</th></tr>' + trust.map(function (t) { return '<tr><td class="num">' + t[0] + "</td><td><b>" + t[1] + "</b></td><td>" + t[2] + "</td></tr>"; }).join("") + "</table></div>";
+    }],
+    arms: ["Weapons", function () {
+      var notes = { "Hand to hand": "R draws it. Click three times in a row: the third blow is the big one.", "At a distance": "R twice. Aim with the dot in the middle of the screen.", "Shield": "Right click raises it. Stops that much of what it is pointed at. Red attacks go straight through.", "Worn": "Always on. Takes that much off every hit." };
+      var kinds = [];
+      D.arms.forEach(function (a) { if (kinds.indexOf(a.kind) < 0) { kinds.push(a.kind); } });
+      return '<p class="lead">' + D.arms.length + ' things to fight with. Most are built at the bench from salvage and stamps. Two cannot be built: they come off her people.</p>' + kinds.map(function (k) {
+        var guard = k === "Shield" || k === "Worn";
+        return '<h3 style="margin:34px 0 6px">' + esc(k) + '</h3><p class="mute" style="margin-bottom:14px">' + notes[k] + '</p><div class="tablewrap"><table><tr><th>Name</th><th>Rarity</th><th class="num">' + (guard ? "Stops" : "Damage") + "</th>" + (guard ? "" : '<th class="num">Reach</th><th class="num">Swing</th><th class="num">Breath</th>') + "<th>Built from</th><th>What it is</th></tr>" + D.arms.filter(function (a) { return a.kind === k; }).map(function (a) {
+          var from = a.mats.length ? a.mats.join(", ") + (a.stamps ? ", " + a.stamps + " stamps" : "") : (a.id === 900 ? "Yours already" : a.id === 906 ? "Off the Registrar" : "Off a Collector or a Bailiff");
+          return "<tr><td><b>" + esc(a.name) + "</b></td><td>" + esc(a.rarity) + '</td><td class="num">' + a.power + (guard ? "%" : "") + "</td>" + (guard ? "" : '<td class="num">' + a.reach + ' m</td><td class="num">' + a.swing + ' s</td><td class="num">' + a.breath + "%</td>") + "<td>" + esc(from) + "</td><td>" + esc(a.desc) + "</td></tr>";
+        }).join("") + "</table></div>";
+      }).join("");
+    }],
+    foes: ["Her people", function () {
+      var does = { "Collector": "Walks up and swings, often twice. Lunges from a distance.", "Clerk": "Keeps away and throws three in a row, circling between volleys.", "Bailiff": "Walks in behind its guard: hits to the front do a third. Charges. Every other blow is a red one.", "The Registrar": "Stamps the ground in a wide ring, charges, and at half health sends for help." };
+      var drops = { "Collector": "Collector's Armband, sometimes a baton", "Clerk": "Clerk's Hole Punch", "Bailiff": "Bailiff's Epaulette, sometimes a baton", "The Registrar": "The Registrar's Ink Pad, and her Seal" };
+      return '<p class="lead">Four kinds, out in the far valley. Gold marks over their heads can be blocked. Red ones cannot: roll.</p><div class="tablewrap"><table><tr><th>Name</th><th class="num">Health</th><th class="num">A hit</th><th class="num">Stamps</th><th>What it does</th><th>What comes off it</th></tr>' + D.foes.map(function (f) {
+        return "<tr><td><b>" + esc(f.name) + '</b></td><td class="num">' + f.health + '</td><td class="num">' + f.damage + '</td><td class="num">' + f.stamps + "</td><td>" + (does[f.name] || "") + "</td><td>" + (drops[f.name] || "") + "</td></tr>";
+      }).join("") + '</table></div><div class="grid g2" style="margin-top:30px"><div class="card"><h3>Senior ones</h3><p style="margin-top:8px">Gold name, twice the health, hits harder and does not flinch. Pays double and always drops something.</p></div><div class="card"><h3>The alarm</h3><p style="margin-top:8px">Put three down without a pause and more are sent. Five waves, each worse and worth more. Clear the fifth and everybody near you is paid. Walk away for half a minute and it stands down.</p></div><div class="card"><h3>Openings</h3><p style="margin-top:8px">One that has just swung, or is reeling, is OPEN: it takes nearly half as much again. A shield raised at the last instant turns the blow and leaves it standing there.</p></div><div class="card"><h3>What it is all worth</h3><p style="margin-top:8px">Each one down straight after the last pays a fifth more, up to double. What comes off them is not approved: the fence under the pipe buys it.</p></div></div>';
     }],
     people: ["People", function () {
       return '<p class="lead">Six people live in the valley. Each has a chain of jobs, a daily job once the chain is done, and one quest.</p><div class="tablewrap"><table><tr><th>Name</th><th>What they do</th><th>Where to find them</th><th>Their quest</th></tr>' + D.npcs.map(function (n) {

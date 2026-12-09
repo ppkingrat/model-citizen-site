@@ -2297,5 +2297,280 @@ window.MC_DATA = {
   "Papers",
   "The East",
   "Outside"
+ ],
+ "arms": [
+  {
+   "id": 900,
+   "name": "Bare Hands",
+   "kind": "Hand to hand",
+   "rarity": "Junk",
+   "power": 8,
+   "reach": 1.5,
+   "swing": 0.36,
+   "breath": 4,
+   "mats": [],
+   "stamps": 0,
+   "desc": "Issued at birth. The only thing out here she gave you."
+  },
+  {
+   "id": 901,
+   "name": "Table Leg",
+   "kind": "Hand to hand",
+   "rarity": "Common",
+   "power": 16,
+   "reach": 1.9,
+   "swing": 0.44,
+   "breath": 6,
+   "mats": [
+    "2 x Chair Leg",
+    "3 x Bent Nail"
+   ],
+   "stamps": 0,
+   "desc": "Two chair legs, nailed into one better leg. It has opinions now."
+  },
+  {
+   "id": 902,
+   "name": "The Plumber",
+   "kind": "Hand to hand",
+   "rarity": "Uncommon",
+   "power": 24,
+   "reach": 1.9,
+   "swing": 0.52,
+   "breath": 8,
+   "mats": [
+    "2 x Copper Pipe",
+    "2 x Scrap Wire"
+   ],
+   "stamps": 30,
+   "desc": "Copper pipe, bound in wire. Fixes most things in one visit."
+  },
+  {
+   "id": 903,
+   "name": "One At A Time",
+   "kind": "Hand to hand",
+   "rarity": "Rare",
+   "power": 38,
+   "reach": 2.4,
+   "swing": 0.78,
+   "breath": 13,
+   "mats": [
+    "1 x Turnstile Arm",
+    "2 x Typewriter Ribbon"
+   ],
+   "stamps": 120,
+   "desc": "A turnstile arm on a strap. Everybody in front of you goes through it."
+  },
+  {
+   "id": 904,
+   "name": "The Last Word",
+   "kind": "Hand to hand",
+   "rarity": "Epic",
+   "power": 54,
+   "reach": 2.2,
+   "swing": 0.92,
+   "breath": 16,
+   "mats": [
+    "1 x Filing Drawer",
+    "2 x Chair Leg"
+   ],
+   "stamps": 400,
+   "desc": "A filing drawer on a pole. Closes the matter."
+  },
+  {
+   "id": 905,
+   "name": "Warden's Baton",
+   "kind": "Hand to hand",
+   "rarity": "Rare",
+   "power": 20,
+   "reach": 1.9,
+   "swing": 0.46,
+   "breath": 7,
+   "mats": [],
+   "stamps": 0,
+   "desc": "Taken off one of hers. It hums. Whoever it touches sits down for a moment."
+  },
+  {
+   "id": 906,
+   "name": "The Registrar's Seal",
+   "kind": "Hand to hand",
+   "rarity": "Legendary",
+   "power": 70,
+   "reach": 2.3,
+   "swing": 0.86,
+   "breath": 15,
+   "mats": [],
+   "stamps": 0,
+   "desc": "LEGENDARY. The stamp that says DENIED, and the arm it came off. What it lands on stays stamped."
+  },
+  {
+   "id": 910,
+   "name": "Pocket Catapult",
+   "kind": "At a distance",
+   "rarity": "Common",
+   "power": 11,
+   "reach": 22.0,
+   "swing": 0.55,
+   "breath": 5,
+   "mats": [
+    "1 x Chair Leg",
+    "1 x Lost Glove"
+   ],
+   "stamps": 0,
+   "desc": "A chair leg and the wrist of a lost glove. Stones are free."
+  },
+  {
+   "id": 911,
+   "name": "Curtain Bow",
+   "kind": "At a distance",
+   "rarity": "Uncommon",
+   "power": 22,
+   "reach": 32.0,
+   "swing": 0.85,
+   "breath": 8,
+   "mats": [
+    "1 x Bicycle Wheel",
+    "3 x Scrap Wire"
+   ],
+   "stamps": 40,
+   "desc": "Bicycle spokes for arrows. The curtains were hers."
+  },
+  {
+   "id": 912,
+   "name": "Rubber Band Sniper",
+   "kind": "At a distance",
+   "rarity": "Rare",
+   "power": 46,
+   "reach": 52.0,
+   "swing": 1.5,
+   "breath": 12,
+   "mats": [
+    "1 x Copper Pipe",
+    "1 x Camera Lens"
+   ],
+   "stamps": 150,
+   "desc": "A pipe, a camera lens and one inner tube. You hear it land before you hear it leave."
+  },
+  {
+   "id": 913,
+   "name": "The Staple Gun",
+   "kind": "At a distance",
+   "rarity": "Epic",
+   "power": 9,
+   "reach": 18.0,
+   "swing": 0.16,
+   "breath": 2,
+   "mats": [
+    "1 x Valve Radio Chassis",
+    "1 x Clock Hands"
+   ],
+   "stamps": 500,
+   "desc": "A radio chassis that fires clock hands, very fast. It was never a staple gun."
+  },
+  {
+   "id": 920,
+   "name": "Bin Lid",
+   "kind": "Shield",
+   "rarity": "Common",
+   "power": 55,
+   "reach": 0.0,
+   "swing": 0.0,
+   "breath": 0,
+   "mats": [
+    "3 x Tin Can",
+    "1 x Scrap Wire"
+   ],
+   "stamps": 0,
+   "desc": "Three tins, hammered flat. Stops more than half of anything."
+  },
+  {
+   "id": 921,
+   "name": "No Entry",
+   "kind": "Shield",
+   "rarity": "Rare",
+   "power": 82,
+   "reach": 0.0,
+   "swing": 0.0,
+   "breath": 0,
+   "mats": [
+    "1 x Turnstile Arm",
+    "4 x Cracked Tile"
+   ],
+   "stamps": 140,
+   "desc": "One of her own signs. For once it means it."
+  },
+  {
+   "id": 930,
+   "name": "Paper Vest",
+   "kind": "Worn",
+   "rarity": "Common",
+   "power": 15,
+   "reach": 0.0,
+   "swing": 0.0,
+   "breath": 0,
+   "mats": [
+    "4 x Waterlogged Form",
+    "2 x Torn Poster"
+   ],
+   "stamps": 0,
+   "desc": "Forms, in triplicate, in layers. Bureaucracy has always been hard to get through."
+  },
+  {
+   "id": 931,
+   "name": "Saucepan Suit",
+   "kind": "Worn",
+   "rarity": "Uncommon",
+   "power": 28,
+   "reach": 0.0,
+   "swing": 0.0,
+   "breath": 0,
+   "mats": [
+    "4 x Tin Can",
+    "1 x Speaker Cone"
+   ],
+   "stamps": 80,
+   "desc": "You can be heard coming. You can also be hit with a table leg and not mind."
+  },
+  {
+   "id": 932,
+   "name": "Camera Plate",
+   "kind": "Worn",
+   "rarity": "Epic",
+   "power": 44,
+   "reach": 0.0,
+   "swing": 0.0,
+   "breath": 0,
+   "mats": [
+    "1 x Camera Housing",
+    "1 x Valve Radio Chassis"
+   ],
+   "stamps": 450,
+   "desc": "Her camera housings, worn. She sees it every time she looks at you."
+  }
+ ],
+ "foes": [
+  {
+   "name": "Collector",
+   "health": 85,
+   "damage": 15,
+   "stamps": 16
+  },
+  {
+   "name": "Clerk",
+   "health": 55,
+   "damage": 11,
+   "stamps": 20
+  },
+  {
+   "name": "Bailiff",
+   "health": 230,
+   "damage": 30,
+   "stamps": 70
+  },
+  {
+   "name": "The Registrar",
+   "health": 1400,
+   "damage": 36,
+   "stamps": 1200
+  }
  ]
 };

@@ -38,6 +38,20 @@ for b in blocks:
     quests.append({'title': un(g(r'\.Title = ' + T)).title(), 'giver': npc_names[npc_enum.index(giver)].title() if giver in npc_enum else '', 'blurb': un(g(r'\.Blurb = ' + T)), 'stamps': int(g(r'\.Stamps = (\d+)', '0')), 'reward': un(g(r'\.UnlockName = ' + T)).title(), 'rewardDesc': un(g(r'\.UnlockDesc = ' + T)), 'steps': [s.capitalize() for s in stages]})
 acts = [{'act': int(a), 'title': un(t).capitalize(), 'line': un(l)} for a, t, l in re.findall(r'\{ (\d), ' + T + ', ' + T + r', [^}]*\}', acts_h)]
 act_names = ['', 'Model Citizen', 'After the Bell', 'Papers', 'The East', 'Outside']
-data = {'skills': skills, 'items': items, 'npcs': npcs, 'quests': quests, 'acts': acts, 'actNames': act_names}
+combat_h = rd('LineupCombat.h')
+kind_names = {'Melee': 'Hand to hand', 'Ranged': 'At a distance', 'Shield': 'Shield', 'Armor': 'Worn'}
+item_name = {i['id']: i['name'] for i in items}
+arms = []
+for line in combat_h.splitlines():
+    m = re.match(r'\s*\{ (9\d\d), ' + T + r', (\w+), (\w+), (\d+), ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, (\d+), (\d+), (\d+), (\d+), (\d+), ' + T + r' \},?\s*$', line)
+    if not m: continue
+    g = m.groups()
+    mats = [('%d x %s' % (int(n), item_name.get(int(i), '?'))) for i, n in ((g[9], g[10]), (g[11], g[12])) if int(i)]
+    arms.append({'id': int(g[0]), 'name': un(g[1]), 'kind': kind_names.get(g[2], g[2]), 'rarity': g[3], 'power': int(g[4]), 'reach': round(float(g[5]) / 100, 1), 'swing': float(g[6]), 'breath': round(float(g[7]) * 100), 'mats': mats, 'stamps': int(g[13]), 'desc': un(g[14])})
+foes = []
+for m in re.finditer(r'\{ ' + T + r', (\d+), (\d+), ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, (\d+), ([\d.]+)f \}', combat_h):
+    g = m.groups()
+    foes.append({'name': un(g[0]).title(), 'health': int(g[1]), 'damage': int(g[2]), 'stamps': int(g[9])})
+data = {'skills': skills, 'items': items, 'npcs': npcs, 'quests': quests, 'acts': acts, 'actNames': act_names, 'arms': arms, 'foes': foes}
 open(OUT, 'w', encoding='utf-8').write('window.MC_DATA = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
 print({k: len(v) for k, v in data.items()}, 'perks', sum(len(s['perks']) for s in skills))
