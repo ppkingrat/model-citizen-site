@@ -200,21 +200,26 @@
 <section>
   <div class="wrap">
     <div class="grid g2" style="align-items:center">
-      <figure class="reveal"><img class="shot" src="assets/img/u_01_character.jpg" alt="The Person and Effects window: what is in your hand, your shield and what you wear on the left, what you own in the middle, your bag on the right" loading="lazy"><figcaption>Person and Effects. Drag it onto yourself.</figcaption></figure>
+      <figure class="reveal"><img class="shot" src="assets/img/f_02_pyre.jpg" alt="The Ash Woods under a red sky: a ring of burning standing stones round the Pyre, embers in the air" loading="lazy"><figcaption>The Pyre. The Bonfire King is waiting on it.</figcaption></figure>
       <div class="reveal">
-        <span class="kicker">New in 0.9.8</span>
-        <h2>Your keys, your screen</h2>
-        <p style="margin-top:16px">Press I and you are looking at yourself: what is in your hand, what you are wearing, and your bag beside it. Drag a weapon onto yourself to carry it. Drag things round the bag to put it in order.</p>
-        <p>Every key in the game can be moved, onto any key or any button on your mouse, and every prompt on screen then shows the key you chose. The keys you need stay along the foot of the screen until you hide them.</p>
+        <span class="kicker">New in 0.9.9</span>
+        <h2>The Far Country</h2>
+        <p style="margin-top:16px">Follow the Old Road north, past where it ends, through the stone gate. There are three more countries out there, each harder than the last, each with its own sky, weather and sound, and its own people. They are not friendly.</p>
+        <p>The Ash Woods are still burning. The Drowned Town is under water in a storm that never stops. The Frost Quarry is snow, glass and an aurora. Each has a master at its heart, and a refuge to rest at, with a fire that heals you and a bench that builds the best weapons in the game.</p>
       </div>
     </div>
     <div class="grid g2" style="margin-top:34px">
-      <figure class="reveal"><img class="shot" src="assets/img/u_03_tray.jpg" alt="The hammer's tray along the foot of the screen: four lettered tabs and a card for every piece with its drawing, its cost and its number key" loading="lazy"><figcaption>The hammer&rsquo;s tray. Press the number on the card.</figcaption></figure>
-      <figure class="reveal"><img class="shot" src="assets/img/u_02_keys.jpg" alt="Form MC-02, Assignment of Keys: every action in the game with the key it is on" loading="lazy"><figcaption>Form MC-02. Click a key, press the one you want.</figcaption></figure>
+      <figure class="reveal"><img class="shot" src="assets/img/f_01_ash1.jpg" alt="The Ash Woods: burnt pines, some still burning, ash falling under a red sky" loading="lazy"><figcaption>The Ash Woods. Mind the glowing cracks.</figcaption></figure>
+      <figure class="reveal"><img class="shot" src="assets/img/f_03_town.jpg" alt="The Drowned Town in the rain: a flooded street, a leaning church spire and the red and white lighthouse" loading="lazy"><figcaption>The Drowned Town. The lighthouse is the refuge.</figcaption></figure>
     </div>
     <div class="grid g2" style="margin-top:34px">
-      <figure class="reveal"><img class="shot" src="assets/img/u_04_people.jpg" alt="The Registrar in black with a red sash raising her stamp, a Clerk in a cream coat and green eyeshade, and a Bailiff behind a red shield" loading="lazy"><figcaption>Her people, in uniform. You can tell who is coming.</figcaption></figure>
-      <figure class="reveal"><img class="shot" src="assets/img/u_05_night.jpg" alt="A lot at night with a pool of warm light on the ground round the torch and the fire" loading="lazy"><figcaption>After dark, the fires are what you see by.</figcaption></figure>
+      <figure class="reveal"><img class="shot" src="assets/img/f_04_frost.jpg" alt="Two of the Drowned Town's people, a postman and a bell diver, among snowy pines at the edge of the Frost Quarry" loading="lazy"><figcaption>Twelve new kinds of her people, four to a country.</figcaption></figure>
+      <figure class="reveal"><img class="shot" src="assets/img/f_05_steps.jpg" alt="The Frost Quarry: snowy pines, glowing crystals and the White Steps in the distance" loading="lazy"><figcaption>The White Steps. The Glass Giant is at the top.</figcaption></figure>
+    </div>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card reveal"><div class="num">3</div><h3>Masters</h3><p>The Bonfire King, the Mayor Below and the Glass Giant. Each drops a legendary piece nobody else has.</p></div>
+      <div class="card reveal"><div class="num">3</div><h3>Refuges</h3><p>Follow the beam of light. The fire heals, the bench builds, and you get up there if you are put down.</p></div>
+      <div class="card reveal" style="background:var(--night);color:#d9d4c8;border-color:transparent"><div class="num" style="color:var(--hot)">&infin;</div><h3>Stay as long as you like</h3><p>Her clock does not run out there.</p></div>
     </div>
   </div>
 </section>
@@ -235,7 +240,7 @@
 <section class="dark">
   <div class="wrap">
     <span class="kicker">What is in it today</span>
-    <h2 class="reveal">Version 0.9.8</h2>
+    <h2 class="reveal">Version 0.9.9</h2>
     <div class="grid g3" style="margin-top:30px">
       <div class="reveal"><div class="num" id="nItems">141</div><p>items to catch, dig up, grow, cook and sew</p></div>
       <div class="reveal"><div class="num" data-count="11">0</div><p>skills, each to level 117, all levelled by doing</p></div>
@@ -253,6 +258,6 @@
 <script>
   if (window.MC_DATA) { document.getElementById("nItems").textContent = MC_DATA.items.length; document.getElementById("nPerks").textContent = MC_DATA.skills.reduce(function (a, s) { return a + s.perks.length; }, 0); }
 </script>
-<script src="assets/site.js?v=10"></script>
+<script src="assets/site.js?v=11"></script>
 </body>
 </html>
